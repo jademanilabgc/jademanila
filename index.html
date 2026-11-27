@@ -444,7 +444,7 @@ html.jade-intro .reveal{opacity:0;transform:translateY(24px)}
     capTimer = setTimeout(finish, ((v.duration || 10) + 3) * 1000);
     watch = setInterval(function () {
       if (v.currentTime !== lastT) { lastT = v.currentTime; lastMove = Date.now(); }
-      else if (Date.now() - lastMove > 2500) finish();
+      else if (lastT > 0 && Date.now() - lastMove > 2500) finish(); /* froze mid-play for 2.5 s */
     }, 500);
   }
   v.addEventListener('playing', function () {
