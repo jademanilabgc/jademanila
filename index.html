@@ -9,6 +9,8 @@
 <meta property="og:title" content="Jade Manila">
 <meta property="og:description" content="Restaurant, caviar bar and cocktail bar in BGC. For the rare nights.">
 <meta property="og:image" content="https://jademanila.com/assets/img/hero-todd.webp">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Inter:wght@400;500;600&display=swap">
@@ -68,9 +70,10 @@ html.jade-intro #jadeIntro {
   top: calc(env(safe-area-inset-top, 0px) + 14px); right: calc(env(safe-area-inset-right, 0px) + 14px);
   padding: 10px 12px; border: 0; background: transparent; color: rgba(237, 230, 216, .7);
   font: inherit; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; cursor: pointer;
-  opacity: 0; pointer-events: none; transition: opacity .6s ease .8s;
+  opacity: 0; pointer-events: none; animation: jiIn .6s 1s ease-out forwards;
 }
-#jadeIntro.is-started .ji-skip { opacity: 1; pointer-events: auto; }
+#jadeIntro .ji-skip { color: rgba(237, 230, 216, .85); pointer-events: auto; }
+#jadeIntro.is-started .ji-ring, #jadeIntro.is-started .ji-ring::after { animation: none; }
 #jadeIntro button:focus-visible { outline: 1px solid rgba(222, 196, 132, .8); outline-offset: 4px; }
 @media (min-aspect-ratio: 1/1) {
   #jadeIntro .ji-ring { width: calc(max(100vh, 56.25vw) * .47); }
@@ -411,11 +414,14 @@ html.jade-intro .reveal{opacity:0;transform:translateY(24px)}
   el.insertBefore(v, poster);
   v.load();
 
-  var started = false, ending = false, finished = false, stallTimer = null;
+  var started = false, ending = false, finished = false, stallTimer = null, watch = null, capTimer = null, startedAt = 0;
+  var lastT = -1, lastMove = 0;
   function markSeen() { try { sessionStorage.setItem(KEY, '1'); localStorage.setItem(KEY, '1'); } catch (e) {} }
   function finish() {
     if (finished) return; finished = true;
-    clearTimeout(stallTimer);
+    clearTimeout(stallTimer); clearTimeout(capTimer); clearInterval(watch);
+    document.removeEventListener('keydown', onKey);
+    try { v.pause(); } catch (e) {}
     el.classList.add('is-ending');
     setTimeout(function () {
       el.classList.add('is-done');
@@ -430,12 +436,18 @@ html.jade-intro .reveal{opacity:0;transform:translateY(24px)}
     markSeen();
     el.classList.add('is-started');
     if (v.readyState < 3) el.classList.add('is-loading');
+    startedAt = lastMove = Date.now();
     var p = v.play();
     if (p && p.catch) p.catch(function () { finish(); });
-    stallTimer = setTimeout(function () { if (v.currentTime < 0.2) finish(); }, 9000);
+    /* Failsafes: the page is always released, even if the video never plays, errors, stalls mid-way or the decoder freezes. */
+    stallTimer = setTimeout(function () { if (v.currentTime < 0.2) finish(); }, 4000);
+    capTimer = setTimeout(finish, ((v.duration || 10) + 3) * 1000);
+    watch = setInterval(function () {
+      if (v.currentTime !== lastT) { lastT = v.currentTime; lastMove = Date.now(); }
+      else if (Date.now() - lastMove > 2500) finish();
+    }, 500);
   }
   v.addEventListener('playing', function () {
-    clearTimeout(stallTimer);
     if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(showFirstFrame); else setTimeout(showFirstFrame, 60);
   });
   v.addEventListener('timeupdate', function () {
@@ -445,11 +457,14 @@ html.jade-intro .reveal{opacity:0;transform:translateY(24px)}
   v.addEventListener('error', function () { if (started) finish(); });
   tap.addEventListener('click', start);
   skip.addEventListener('click', function (e) { e.stopPropagation(); finish(); });
-  document.addEventListener('keydown', function (e) {
+  /* Once playing, a click or tap anywhere skips (ignoring the first 0.6 s so a double-click doesn't skip by accident). */
+  el.addEventListener('click', function () { if (started && Date.now() - startedAt > 600) finish(); });
+  function onKey(e) {
     if (finished) return;
     if (e.key === 'Escape') finish();
     else if (!started && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); start(); }
-  });
+  }
+  document.addEventListener('keydown', onKey);
 })();
 </script>
 
