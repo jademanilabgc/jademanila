@@ -255,10 +255,27 @@ html.jade-intro .reveal{opacity:0;transform:translateY(24px)}
 .dish.more{flex-basis:192px;background:var(--ivory);align-items:center;justify-content:center;gap:9px;text-decoration:none;color:var(--jade);font-family:var(--f-alt);font-size:20px;line-height:1.25;text-align:center}
 .dish.more svg{width:50px;height:50px;transition:transform .3s}
 .dish.more:hover svg{transform:translateX(4px)}
-.car-ctl{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.car-ctl[hidden]{display:none!important}.car-ctl{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
 .car-ctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--taupe);background:transparent;color:var(--jade);cursor:pointer;display:grid;place-items:center}
 .car-ctl button:hover{background:var(--jade);color:var(--ivory);border-color:var(--jade)}
 .car-ctl svg{width:18px;height:18px}
+.menu-full{display:flex;flex-direction:column;gap:36px;color:var(--jade);scroll-margin-top:90px}
+.mn-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+.mn-head .label{flex-basis:100%;color:var(--jade)}
+.mn-title{font-family:var(--f-alt);font-weight:400;font-size:clamp(26px,3.4vw,40px);line-height:1.15;margin:0;color:var(--noir)}
+.mn-cav{border:1px solid var(--taupe);padding:28px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.mn-cav h3{font-family:var(--f-alt);font-weight:400;font-size:26px;margin:0;color:var(--noir)}
+.mn-cav .mn-sub{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin:0}
+.mn-cav p{margin:0;font-size:14px;line-height:1.6}
+.mn-cols{column-count:2;column-gap:56px}
+.mn-sec{break-inside:avoid;margin:0 0 36px;border-top:1px solid var(--taupe);padding-top:16px}
+.mn-sec h3{font-family:var(--f-alt);font-weight:400;font-size:24px;margin:0 0 14px;color:var(--noir)}
+.mn-sec ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.mn-sec h4{font-family:var(--f-alt);font-weight:600;font-size:15px;line-height:1.3;margin:0;color:var(--noir)}
+.mn-sec p{font-size:13px;line-height:1.55;margin:2px 0 0;color:var(--jade)}
+.mn-note{font-size:13px;font-style:italic;text-align:center;margin:0}
+@media (max-width:800px){.mn-cols{column-count:1}}
+
 
 /* ---------- CAVIAR ---------- */
 .caviar{background:var(--noir);padding-block:70px}
@@ -579,15 +596,18 @@ html.jade-intro .reveal{opacity:0;transform:translateY(24px)}
   </div>
   <div class="carousel">
     <ul class="track" id="track" aria-label="Signature dishes">
-      <li class="dish" id="dish-cannoli"><img src="assets/img/food-1.webp" width="260" height="180" alt="Caviar cannoli on a Jade plate" loading="lazy"><div class="d"><h3>Caviar Cannoli</h3><p>Smoked yellowtail mousse, sesame, Ossetra</p></div></li>
-      <li class="dish" id="dish-chawanmushi"><img src="assets/img/food-2.webp" width="260" height="180" alt="Sweet corn coconut chawanmushi with uni and caviar" loading="lazy"><div class="d"><h3>Sweet Corn Coconut Chawanmushi</h3><p>Coconut, uni, Ossetra, chive oil</p></div></li>
-      <li class="dish" id="dish-crab"><img src="assets/img/food-3.webp" width="260" height="180" alt="King crab toast on milk bread" loading="lazy"><div class="d"><h3>King Crab Toast</h3><p>Japanese milk bread, uni sabayon</p></div></li>
-      <li class="dish" id="dish-lobster"><img src="assets/img/food-4.webp" width="260" height="180" alt="Lobster paccheri" loading="lazy"><div class="d"><h3>Lobster Paccheri</h3><p>Roasted-shell tomato dashi, Calabrian chili</p></div></li>
-      <li class="dish" id="dish-duck"><img src="assets/img/food-5.webp" width="390" height="270" alt="Peking spiced duck" loading="lazy"><div class="d"><h3>Peking Spiced Duck</h3><p>Duck breast and confit leg, star anise jus, cucumber</p></div></li>
-      <li class="dish" id="dish-tiramisu"><img src="assets/img/food-6.webp" width="390" height="270" alt="Matcha tiramisu" loading="lazy"><div class="d"><h3>Matcha Tiramisu</h3><p>Matcha, mascarpone, cocoa tuile</p></div></li>
-      <li style="display:contents"><a class="dish more" href="#reserve"><span>View<br>Full Menu</span><svg viewBox="0 0 50 50" fill="none" aria-hidden="true"><circle cx="25" cy="25" r="22" stroke="currentColor" stroke-width="1.5"/><path d="M19 25h12M26 19.5l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li class="dish" id="dish-lobster"><img src="assets/img/food-4.webp" width="260" height="180" alt="Lobster paccheri" loading="lazy"><div class="d"><h3>Lobster Paccheri</h3><p>Butter-poached lobster, wide paccheri and roasted tomato dashi scented with basil</p></div></li>
+      <li class="dish" id="dish-tiramisu"><img src="assets/img/food-6.webp" width="390" height="270" alt="Matcha tiramisu" loading="lazy"><div class="d"><h3>Matcha Tiramisu</h3><p>Espresso-soaked sponge layered with mascarpone and dusted with matcha</p></div></li>
+      <li style="display:contents"><a class="dish more" href="#menu"><span>View<br>Full Menu</span><svg viewBox="0 0 50 50" fill="none" aria-hidden="true"><circle cx="25" cy="25" r="22" stroke="currentColor" stroke-width="1.5"/><path d="M19 25h12M26 19.5l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
     </ul>
-    <div class="car-ctl wrap"><button type="button" id="prev" aria-label="Previous dishes"><svg viewBox="0 0 18 18" fill="none"><path d="M11 4 6 9l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button><button type="button" id="next" aria-label="Next dishes"><svg viewBox="0 0 18 18" fill="none"><path d="m7 4 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+    <div class="car-ctl wrap" hidden><button type="button" id="prev" aria-label="Previous dishes"><svg viewBox="0 0 18 18" fill="none"><path d="M11 4 6 9l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button><button type="button" id="next" aria-label="Next dishes"><svg viewBox="0 0 18 18" fill="none"><path d="m7 4 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+  </div>
+  <div class="menu-full wrap" id="menu">
+    <div class="mn-head"><p class="label">The menu</p><h3 class="mn-title">Jade Manila, by Chef Todd English</h3>
+    <a class="btn btn--jade" href="assets/menu/Jade_Manila_Menu_2026-11-30.pdf" target="_blank" rel="noopener" download>Download the menu (PDF)</a></div>
+    <section class="mn-cav"><h3>Jade Caviar Service</h3><p class="mn-sub">Caviar Dreams</p><p>A tableside selection from sturgeon farms around the world, chosen with sustainable farming in mind.</p></section>
+    <div class="mn-cols"><section class="mn-sec"><h3>To Begin</h3><ul><li><h4>Caviar Tart</h4><p>Black sesame shell, caviar and a sunny-side-up quail egg</p></li><li><h4>Crab Chawanmushi in the Shell</h4><p>Silken crab custard, ginger dashi, calamansi brown butter and trout roe</p></li><li><h4>Bluefin Tuna Pizzette</h4><p>Bluefin tuna on a crisp base with spicy aioli and ginger dressing</p></li><li><h4>Kataifi Burrata Nest</h4><p>Burrata in a nest of golden kataifi, with miso-tomato fondue and basil</p></li><li><h4>Coconut Scallop Ceviche</h4><p>Sweet scallops, coconut, calamansi and a spark of yuzu kosho</p></li><li><h4>Maitake Milanese</h4><p>Crisp maitake, roasted tomato butter, Parmesan and shiso</p></li><li><h4>Tableside Wagyu Tartare</h4><p>Hand-cut Wagyu finished at the table with Parmesan espuma, truffle and oyster mushroom tempura</p></li><li><h4>Chicken Adobo Potstickers</h4><p>Lace-crisp dumplings with adobo chicken, black garlic and a bright vinegar dip</p></li><li><h4>Octopus Chandelier</h4><p>Charcoal-grilled octopus suspended over ribbons of daikon, with sticky soy-teriyaki glaze and calamansi</p></li><li><h4>Sake-Roasted Razor Clams</h4><p>Yuzu brown butter, scallion and nori breadcrumbs</p></li></ul></section><section class="mn-sec"><h3>From the Sushi Stage</h3><ul><li><h4>Chef’s Nigiri Selection</h4><p>A seasonal progression of fish, hand-pressed over seasoned rice</p></li><li><h4>Aburi Salmon</h4><p>Flame-kissed salmon, miso brown butter and lemon</p></li><li><h4>Chef’s Sashimi Selection</h4><p>The chef’s cut of seasonal fish with freshly grated wasabi and shaved daikon</p></li><li><h4>Wagyu &amp; Black Garlic</h4><p>Seared Wagyu, shaved scallion and black garlic soy</p></li><li><h4>Build Your Own Temaki for Two or Four</h4><p>A lacquered box of fish, warm sushi rice, crackling nori, pickles and house sauces to roll at the table</p></li><li><h4>Caviar &amp; Potato Temaki</h4><p>Smoked potato, crème fraîche and caviar in crisp nori</p></li><li><h4>Toro &amp; Caviar</h4><p>Silken bluefin belly finished with a spoon of caviar</p></li></ul></section><section class="mn-sec"><h3>Handmade Pasta &amp; Udon</h3><ul><li><h4>Sweet Corn &amp; Blue Crab Agnolotti</h4><p>Sweet corn and mascarpone parcels, warm blue crab, saffron dashi butter and calamansi</p></li><li><h4>Peking Duck Pappardelle</h4><p>Broad ribbons of pasta, slow-braised duck ragù, mandarin zest and shards of crisp duck skin</p></li><li><h4>Brown-Butter Miso Carbonara Udon</h4><p>Thick udon glossed with miso brown butter, guanciale, egg yolk, aged Parmesan and cracked pepper</p></li><li><h4>Todd English Wagyu Bolognese</h4><p>Fresh tagliatelle folded through slow-cooked Wagyu ragù, tomato and aged Parmesan</p></li><li><h4>Lobster Paccheri</h4><p>Butter-poached lobster, wide paccheri and roasted tomato dashi scented with basil</p></li><li><h4>Wild Mushroom Chitarra</h4><p>Square-cut pasta, roasted shiitake and maitake, Parmesan cream, shiso and seasonal truffle</p></li></ul></section><section class="mn-sec"><h3>Jade Signatures &amp; Charcoal Grill</h3><ul><li><h4>Miso-Marinated Black Cod</h4><p>Miso-marinated black cod with shiitake, shiso and yuzu-Champagne beurre blanc</p></li><li><h4>Binchotan Branzino</h4><p>Charcoal-grilled branzino in tomato-clam dashi with confit fennel and shiso</p></li><li><h4>Veal Chop Katsu Parmesan</h4><p>Golden-crusted veal chop, San Marzano tomato, buffalo mozzarella and basil</p></li><li><h4>Wagyu Kare-Kare</h4><p>Braised Wagyu short rib with roasted peanut-miso sauce and vegetables</p></li><li><h4>Roast Chicken &amp; Focaccia</h4><p>Crisp-skinned roast chicken, jus-soaked focaccia, miso-roasted garlic and calamansi-shiso salsa verde</p></li></ul></section><section class="mn-sec"><h3>The Steak Estate</h3><ul><li><h4>American New York Striploin</h4><p>A firm, finely marbled cut with a deep charcoal crust</p></li><li><h4>American Prime Ribeye</h4><p>Richly marbled, charcoal-seared and finished with roasted garlic butter</p></li><li><h4>American Porterhouse for Two</h4><p>Strip and tenderloin on the bone, carved to share</p></li><li><h4>American Filet Mignon</h4><p>A tender center cut with a delicate char and a buttery finish</p></li><li><h4>Japanese Wagyu Ribeye</h4><p>Intricately marbled, kissed by charcoal and served in thin slices</p></li><li><h4>Australian Wagyu Striploin</h4><p>Fine marbling, charred scallions and savory yakiniku sauce</p></li><li><h4>Sichuan au poivre or red wine jus</h4></li></ul></section><section class="mn-sec"><h3>For the Table</h3><ul><li><h4>Hanging Garden Lamb</h4><p>Tamarind-soy lacquered lamb chops, purple sweet potato, goat cheese date rolls and five dipping sauces</p></li><li><h4>Coconut Chili Crab Rice</h4><p>Coconut rice with crab, Chinese sausage and chile, crowned with crisp soft-shell crab</p></li><li><h4>Peking Duck for Two</h4><p>Lacquered duck with steamed bao, scallion crêpes, pickled green mango and plum-black vinegar sauce</p></li></ul></section><section class="mn-sec"><h3>Sides for the Table</h3><ul><li><h4>Miso Parker Rolls</h4><p>Warm pull-apart rolls with whipped koji butter</p></li><li><h4>Miso Caesar</h4><p>Little gem, miso-anchovy dressing, Parmesan, nori and milk-bread croutons</p></li><li><h4>Charred Baby Bok Choy</h4><p>Charred baby bok choy with roasted garlic, ginger and calamansi</p></li><li><h4>Charred Broccolini</h4><p>Charcoal-blistered broccolini with preserved lemon and garlic crumbs</p></li><li><h4>Daikon Fondant</h4><p>Dashi-braised daikon glazed in brown butter with parsley-lemon gremolata</p></li><li><h4>Japanese Eggplant Parmigiana</h4><p>Binchotan-grilled eggplant layered with tomato, mozzarella and moromi miso</p></li><li><h4>Mushroom Donabe</h4><p>Koshihikari rice cooked in a clay pot with roasted mushrooms, crisp garlic and scallion</p></li><li><h4>Bone-Marrow Garlic Rice</h4><p>Garlic rice folded with roasted bone marrow, crisp garlic and scallion</p></li><li><h4>Pommes Mousseline</h4><p>Silky whipped potatoes and cultured butter</p></li></ul></section><section class="mn-sec"><h3>Desserts</h3><ul><li><h4>Pandan Coconut Baked Alaska</h4><p>Pandan and coconut sponge, mango sorbet and a crown of toasted meringue</p></li><li><h4>Mango &amp; Crispy Coconut Rice</h4><p>Crisp coconut rice, mango sorbet, vanilla-rum coconut anglaise and toasted coconut shards</p></li><li><h4>Matcha Tiramisu</h4><p>Espresso-soaked sponge layered with mascarpone and dusted with matcha</p></li><li><h4>Ube Basque Cheesecake</h4><p>Deeply burnished Basque cheesecake with a soft purple yam center</p></li><li><h4>Calamansi Soufflé</h4><p>Warm calamansi soufflé with coconut crème anglaise and toasted rice ice cream</p></li><li><h4>Warm Chocolate Budino</h4><p>Warm chocolate custard, olive oil, flaky sea salt and vanilla gelato</p></li></ul></section><section class="mn-sec"><h3>The English Classics</h3><ul><li><h4>Gold Label Wagyu Burger</h4><p>Wagyu short rib, brisket and dry-aged ribeye blend, thick-cut brown-sugar bacon, sunny-side-up egg, aged American cheddar, heirloom tomato ketchup, Todd's Texas-style Vidalia onion jam and TE Special Sauce on homemade brioche.</p></li><li><h4>The English Dip</h4><p>Thinly shaved, aged ribeye of beef on a toasted sesame roll with horseradish aioli, slathered tableside with melted, flame-browned mountain raclette, served with rich oxtail jus for dipping.</p></li><li><h4>Hand-Carved Wagyu Pastrami Tongue</h4><p>Katz-style Wagyu beef tongue, pastrami-cured, slow-smoked and hand-carved, with housemade pickles. Presented beneath a smoking glass cloche, lifted tableside.</p></li></ul></section></div>
+    <p class="mn-note">Please tell your server about any food allergies or dietary requirements.</p>
   </div>
 </section>
 
@@ -631,7 +651,7 @@ html.jade-intro .reveal{opacity:0;transform:translateY(24px)}
       <div class="who"><p class="hl" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="300" height="51" viewBox="0 0 300 51" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M-0.000117134 0.700192H25.1999V10.5002H24.4999C24.4999 5.46019 22.4699 1.40019 19.9499 1.40019H15.3999V49.0002H18.1999V49.7002H6.99988V49.0002H9.79988V1.40019H5.24988C2.72988 1.40019 0.699883 5.46019 0.699883 10.5002H-0.000117134V0.700192ZM46.522 39.2002V11.2002C46.522 5.39019 44.422 0.700192 40.922 0.700192C37.422 0.700192 35.322 5.39019 35.322 11.2002V39.2002C35.322 45.0102 37.422 49.7002 40.922 49.7002C44.422 49.7002 46.522 45.0102 46.522 39.2002ZM29.722 39.2002V11.2002C29.722 5.04019 34.412 0.000192642 40.922 0.000192642C47.432 0.000192642 52.122 5.04019 52.122 11.2002V39.2002C52.122 45.3602 47.432 50.4002 40.922 50.4002C34.412 50.4002 29.722 45.3602 29.722 39.2002ZM57.6498 49.0002H60.4498V1.40019H57.6498V0.700192H68.8498C76.4098 0.700192 81.4498 5.74019 81.4498 11.9002V38.5002C81.4498 44.6602 76.4098 49.7002 68.8498 49.7002H57.6498V49.0002ZM75.8498 38.5002V11.9002C75.8498 6.09019 72.6998 1.40019 68.8498 1.40019H66.0498V49.0002H68.8498C72.6998 49.0002 75.8498 44.3102 75.8498 38.5002ZM86.9076 49.0002H89.7076V1.40019H86.9076V0.700192H98.1076C105.668 0.700192 110.708 5.74019 110.708 11.9002V38.5002C110.708 44.6602 105.668 49.7002 98.1076 49.7002H86.9076V49.0002ZM105.108 38.5002V11.9002C105.108 6.09019 101.958 1.40019 98.1076 1.40019H95.3076V49.0002H98.1076C101.958 49.0002 105.108 44.3102 105.108 38.5002ZM148.292 0.700192V10.5002H147.592C147.592 5.46019 145.562 1.40019 143.042 1.40019H136.392V24.8502H140.592C142.132 24.8502 143.392 22.3302 143.392 19.2502H144.092V31.1502H143.392C143.392 28.0702 142.132 25.5502 140.592 25.5502H136.392V49.0002H143.042C145.562 49.0002 147.592 44.9402 147.592 39.9002H148.292V49.7002H127.992V49.0002H130.792V1.40019H127.992V0.700192H148.292ZM152.593 0.700192H160.083L173.103 35.5602V1.40019H170.303V0.700192H176.953V1.40019C174.713 1.40019 173.803 2.31019 173.803 3.50019V49.7002H172.683L156.443 6.09019V49.0002H159.243V49.7002H152.593V49.0002C154.833 49.0002 155.743 48.0902 155.743 46.9002V3.50019C155.743 2.31019 154.833 1.40019 152.593 1.40019V0.700192ZM202.822 25.9702V46.0602C197.852 46.0602 196.382 50.4002 192.322 50.4002C186.512 50.4002 181.822 45.3602 181.822 39.2002V11.2002C181.822 5.04019 186.512 0.000192642 192.322 0.000192642C195.262 0.000192642 197.362 1.19019 198.902 3.22019C199.882 3.22019 200.722 2.38019 200.722 0.700192H201.422V11.2002H200.722C200.722 5.18019 197.152 0.700192 193.022 0.700192C189.522 0.700192 187.422 5.39019 187.422 11.2002V39.2002C187.422 45.0102 189.592 49.7002 192.322 49.7002C195.052 49.7002 197.222 45.0102 197.222 39.2002V25.9702H194.422V25.2702H205.622V25.9702H202.822ZM228.956 49.7002H208.656V49.0002H211.456V1.40019H208.656V0.700192H219.856V1.40019H217.056V49.0002H223.706C226.226 49.0002 228.256 44.9402 228.256 39.9002H228.956V49.7002ZM232.24 0.700192H243.44V1.40019H240.64V49.0002H243.44V49.7002H232.24V49.0002H235.04V1.40019H232.24V0.700192ZM248.041 49.7002V38.5002H248.741C248.741 44.5902 252.801 49.4902 257.421 49.4902C261.201 49.4902 263.861 45.5702 263.861 40.6002C263.861 27.6502 248.041 26.6002 248.041 11.9002C248.041 5.3202 251.541 0.000192642 257.771 0.000192642C260.991 0.000192642 263.301 1.26019 264.911 3.22019C265.961 3.22019 266.801 2.38019 266.801 0.700192H267.501V11.2002H266.801C266.801 5.53019 263.091 0.910193 258.821 0.910193C255.041 0.910193 253.081 4.13019 253.081 9.10019C253.081 22.1902 268.901 23.2402 268.901 37.8002C268.901 44.7302 265.051 50.4002 258.471 50.4002C254.691 50.4002 251.961 48.7902 250.211 46.2002C249.441 46.4802 248.741 47.4602 248.741 49.7002H248.041ZM288.313 0.700192H299.513V1.40019H296.713V49.0002H299.513V49.7002H288.313V49.0002H291.113V25.5502H281.313V49.0002H284.113V49.7002H272.913V49.0002H275.713V1.40019H272.913V0.700192H284.113V1.40019H281.313V24.8502H291.113V1.40019H288.313V0.700192Z" fill="currentColor"/></svg></p><h3 class="sr">Todd English</h3><p class="role">Culinary Partner</p></div>
       <p>Bold Mediterranean technique. Philippine produce and a Philippine team. Plates to share at supper, and a kitchen that keeps pace with the bar after dark.</p>
       <div class="tags"><h3>His table</h3><ul><li><span>Mediterranean technique</span></li><li><span>Philippine produce</span></li><li><span>Global flavours</span></li></ul></div>
-      <div class="tags"><h3>Chef's picks</h3><ul><li><a href="#dish-cannoli" data-dish>Caviar Cannoli</a></li><li><a href="#dish-crab" data-dish>King Crab Toast</a></li><li><a href="#dish-lobster" data-dish>Lobster Paccheri</a></li><li><a href="#dish-chawanmushi" data-dish>Sweet Corn Chawanmushi</a></li></ul></div>
+      <div class="tags"><h3>Chef's picks</h3><ul><li><a href="#dish-lobster" data-dish>Lobster Paccheri</a></li><li><a href="#dish-tiramisu" data-dish>Matcha Tiramisu</a></li></ul></div>
       <div class="tags"><h3>Follow Todd English</h3><div class="soc"><a href="https://www.instagram.com/cheftoddenglish/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.6672 4.33325H11.6738M4.66661 1.33301H11.3338C13.1749 1.33301 14.6674 2.82551 14.6674 4.66661V11.3338C14.6674 13.1749 13.1749 14.6674 11.3338 14.6674H4.66661C2.82551 14.6674 1.33301 13.1749 1.33301 11.3338V4.66661C1.33301 2.82551 2.82551 1.33301 4.66661 1.33301ZM10.6669 7.58038C10.7492 8.13525 10.6544 8.70194 10.396 9.19985C10.1377 9.69775 9.72892 10.1015 9.22786 10.3537C8.72681 10.6059 8.15899 10.6937 7.60517 10.6046C7.05135 10.5155 6.53974 10.254 6.14309 9.85733C5.74644 9.46069 5.48497 8.94907 5.39585 8.39525C5.30673 7.84143 5.39451 7.27361 5.64671 6.77256C5.8989 6.27151 6.30267 5.86273 6.80057 5.60438C7.29848 5.34602 7.86517 5.25125 8.42005 5.33353C8.98604 5.41746 9.51003 5.6812 9.91463 6.08579C10.3192 6.49039 10.583 7.01438 10.6669 7.58038Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a></div></div>
     </div>
   </div>
@@ -697,13 +717,431 @@ html.jade-intro .reveal{opacity:0;transform:translateY(24px)}
 </footer>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"Restaurant","name":"Jade Manila","description":"Jade Manila is a restaurant, caviar bar and cocktail bar in Bonifacio Global City (BGC), Taguig, Metro Manila, with Todd English as Culinary Partner.","servesCuisine":["Mediterranean","Global"],"acceptsReservations":true,"email":"reservations@jademanila.com","address":{"@type":"PostalAddress","streetAddress":"G/F, RCBC Savings Bank Corporate Center, 26th and 25th Street","addressLocality":"Bonifacio Global City, Taguig","addressRegion":"Metro Manila","addressCountry":"PH"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"18:00","closes":"02:00"}],"founder":{"@type":"Person","name":"Todd English","jobTitle":"Culinary Partner"}},
-{"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Do I need a reservation?","acceptedAnswer":{"@type":"Answer","text":"For supper, yes. Tables release at noon, 30 days ahead. The bar keeps a handful of seats for walk-ins, and Late Night is by reservation or by the list."}},
-{"@type":"Question","name":"What is Late Night?","acceptedAnswer":{"@type":"Answer","text":"From 11pm the room turns from supper to cocktails and music, until 2am."}},
-{"@type":"Question","name":"Who is behind Jade?","acceptedAnswer":{"@type":"Answer","text":"Jade Manila is independent, founded by Philippine partners, with Todd English as Culinary Partner."}},
-{"@type":"Question","name":"Is there private dining?","acceptedAnswer":{"@type":"Answer","text":"Yes, for parties of 7 or more. Write to reservations@jademanila.com."}}]}]}
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "Restaurant",
+"name": "Jade Manila",
+"description": "Jade Manila is a restaurant, caviar bar and cocktail bar in Bonifacio Global City (BGC), Taguig, Metro Manila, with Todd English as Culinary Partner.",
+"servesCuisine": [
+"Mediterranean",
+"Global"
+],
+"acceptsReservations": true,
+"email": "reservations@jademanila.com",
+"address": {
+"@type": "PostalAddress",
+"streetAddress": "G/F, RCBC Savings Bank Corporate Center, 26th and 25th Street",
+"addressLocality": "Bonifacio Global City, Taguig",
+"addressRegion": "Metro Manila",
+"addressCountry": "PH"
+},
+"openingHoursSpecification": [
+{
+"@type": "OpeningHoursSpecification",
+"dayOfWeek": [
+"Tuesday",
+"Wednesday",
+"Thursday",
+"Friday",
+"Saturday",
+"Sunday"
+],
+"opens": "18:00",
+"closes": "02:00"
+}
+],
+"founder": {
+"@type": "Person",
+"name": "Todd English",
+"jobTitle": "Culinary Partner"
+},
+"hasMenu": {
+"@type": "Menu",
+"name": "Jade Manila Menu",
+"url": "https://jademanila.com/#menu",
+"hasMenuSection": [
+{
+"@type": "MenuSection",
+"name": "Jade Caviar Service",
+"description": "A tableside selection from sturgeon farms around the world, chosen with sustainable farming in mind."
+},
+{
+"@type": "MenuSection",
+"name": "To Begin",
+"hasMenuItem": [
+{
+"@type": "MenuItem",
+"name": "Caviar Tart",
+"description": "Black sesame shell, caviar and a sunny-side-up quail egg"
+},
+{
+"@type": "MenuItem",
+"name": "Crab Chawanmushi in the Shell",
+"description": "Silken crab custard, ginger dashi, calamansi brown butter and trout roe"
+},
+{
+"@type": "MenuItem",
+"name": "Bluefin Tuna Pizzette",
+"description": "Bluefin tuna on a crisp base with spicy aioli and ginger dressing"
+},
+{
+"@type": "MenuItem",
+"name": "Kataifi Burrata Nest",
+"description": "Burrata in a nest of golden kataifi, with miso-tomato fondue and basil"
+},
+{
+"@type": "MenuItem",
+"name": "Coconut Scallop Ceviche",
+"description": "Sweet scallops, coconut, calamansi and a spark of yuzu kosho"
+},
+{
+"@type": "MenuItem",
+"name": "Maitake Milanese",
+"description": "Crisp maitake, roasted tomato butter, Parmesan and shiso"
+},
+{
+"@type": "MenuItem",
+"name": "Tableside Wagyu Tartare",
+"description": "Hand-cut Wagyu finished at the table with Parmesan espuma, truffle and oyster mushroom tempura"
+},
+{
+"@type": "MenuItem",
+"name": "Chicken Adobo Potstickers",
+"description": "Lace-crisp dumplings with adobo chicken, black garlic and a bright vinegar dip"
+},
+{
+"@type": "MenuItem",
+"name": "Octopus Chandelier",
+"description": "Charcoal-grilled octopus suspended over ribbons of daikon, with sticky soy-teriyaki glaze and calamansi"
+},
+{
+"@type": "MenuItem",
+"name": "Sake-Roasted Razor Clams",
+"description": "Yuzu brown butter, scallion and nori breadcrumbs"
+}
+]
+},
+{
+"@type": "MenuSection",
+"name": "From the Sushi Stage",
+"hasMenuItem": [
+{
+"@type": "MenuItem",
+"name": "Chef’s Nigiri Selection",
+"description": "A seasonal progression of fish, hand-pressed over seasoned rice"
+},
+{
+"@type": "MenuItem",
+"name": "Aburi Salmon",
+"description": "Flame-kissed salmon, miso brown butter and lemon"
+},
+{
+"@type": "MenuItem",
+"name": "Chef’s Sashimi Selection",
+"description": "The chef’s cut of seasonal fish with freshly grated wasabi and shaved daikon"
+},
+{
+"@type": "MenuItem",
+"name": "Wagyu & Black Garlic",
+"description": "Seared Wagyu, shaved scallion and black garlic soy"
+},
+{
+"@type": "MenuItem",
+"name": "Build Your Own Temaki for Two or Four",
+"description": "A lacquered box of fish, warm sushi rice, crackling nori, pickles and house sauces to roll at the table"
+},
+{
+"@type": "MenuItem",
+"name": "Caviar & Potato Temaki",
+"description": "Smoked potato, crème fraîche and caviar in crisp nori"
+},
+{
+"@type": "MenuItem",
+"name": "Toro & Caviar",
+"description": "Silken bluefin belly finished with a spoon of caviar"
+}
+]
+},
+{
+"@type": "MenuSection",
+"name": "Handmade Pasta & Udon",
+"hasMenuItem": [
+{
+"@type": "MenuItem",
+"name": "Sweet Corn & Blue Crab Agnolotti",
+"description": "Sweet corn and mascarpone parcels, warm blue crab, saffron dashi butter and calamansi"
+},
+{
+"@type": "MenuItem",
+"name": "Peking Duck Pappardelle",
+"description": "Broad ribbons of pasta, slow-braised duck ragù, mandarin zest and shards of crisp duck skin"
+},
+{
+"@type": "MenuItem",
+"name": "Brown-Butter Miso Carbonara Udon",
+"description": "Thick udon glossed with miso brown butter, guanciale, egg yolk, aged Parmesan and cracked pepper"
+},
+{
+"@type": "MenuItem",
+"name": "Todd English Wagyu Bolognese",
+"description": "Fresh tagliatelle folded through slow-cooked Wagyu ragù, tomato and aged Parmesan"
+},
+{
+"@type": "MenuItem",
+"name": "Lobster Paccheri",
+"description": "Butter-poached lobster, wide paccheri and roasted tomato dashi scented with basil"
+},
+{
+"@type": "MenuItem",
+"name": "Wild Mushroom Chitarra",
+"description": "Square-cut pasta, roasted shiitake and maitake, Parmesan cream, shiso and seasonal truffle"
+}
+]
+},
+{
+"@type": "MenuSection",
+"name": "Jade Signatures & Charcoal Grill",
+"hasMenuItem": [
+{
+"@type": "MenuItem",
+"name": "Miso-Marinated Black Cod",
+"description": "Miso-marinated black cod with shiitake, shiso and yuzu-Champagne beurre blanc"
+},
+{
+"@type": "MenuItem",
+"name": "Binchotan Branzino",
+"description": "Charcoal-grilled branzino in tomato-clam dashi with confit fennel and shiso"
+},
+{
+"@type": "MenuItem",
+"name": "Veal Chop Katsu Parmesan",
+"description": "Golden-crusted veal chop, San Marzano tomato, buffalo mozzarella and basil"
+},
+{
+"@type": "MenuItem",
+"name": "Wagyu Kare-Kare",
+"description": "Braised Wagyu short rib with roasted peanut-miso sauce and vegetables"
+},
+{
+"@type": "MenuItem",
+"name": "Roast Chicken & Focaccia",
+"description": "Crisp-skinned roast chicken, jus-soaked focaccia, miso-roasted garlic and calamansi-shiso salsa verde"
+}
+]
+},
+{
+"@type": "MenuSection",
+"name": "The Steak Estate",
+"hasMenuItem": [
+{
+"@type": "MenuItem",
+"name": "American New York Striploin",
+"description": "A firm, finely marbled cut with a deep charcoal crust"
+},
+{
+"@type": "MenuItem",
+"name": "American Prime Ribeye",
+"description": "Richly marbled, charcoal-seared and finished with roasted garlic butter"
+},
+{
+"@type": "MenuItem",
+"name": "American Porterhouse for Two",
+"description": "Strip and tenderloin on the bone, carved to share"
+},
+{
+"@type": "MenuItem",
+"name": "American Filet Mignon",
+"description": "A tender center cut with a delicate char and a buttery finish"
+},
+{
+"@type": "MenuItem",
+"name": "Japanese Wagyu Ribeye",
+"description": "Intricately marbled, kissed by charcoal and served in thin slices"
+},
+{
+"@type": "MenuItem",
+"name": "Australian Wagyu Striploin",
+"description": "Fine marbling, charred scallions and savory yakiniku sauce"
+},
+{
+"@type": "MenuItem",
+"name": "Sichuan au poivre or red wine jus"
+}
+]
+},
+{
+"@type": "MenuSection",
+"name": "For the Table",
+"hasMenuItem": [
+{
+"@type": "MenuItem",
+"name": "Hanging Garden Lamb",
+"description": "Tamarind-soy lacquered lamb chops, purple sweet potato, goat cheese date rolls and five dipping sauces"
+},
+{
+"@type": "MenuItem",
+"name": "Coconut Chili Crab Rice",
+"description": "Coconut rice with crab, Chinese sausage and chile, crowned with crisp soft-shell crab"
+},
+{
+"@type": "MenuItem",
+"name": "Peking Duck for Two",
+"description": "Lacquered duck with steamed bao, scallion crêpes, pickled green mango and plum-black vinegar sauce"
+}
+]
+},
+{
+"@type": "MenuSection",
+"name": "Sides for the Table",
+"hasMenuItem": [
+{
+"@type": "MenuItem",
+"name": "Miso Parker Rolls",
+"description": "Warm pull-apart rolls with whipped koji butter"
+},
+{
+"@type": "MenuItem",
+"name": "Miso Caesar",
+"description": "Little gem, miso-anchovy dressing, Parmesan, nori and milk-bread croutons"
+},
+{
+"@type": "MenuItem",
+"name": "Charred Baby Bok Choy",
+"description": "Charred baby bok choy with roasted garlic, ginger and calamansi"
+},
+{
+"@type": "MenuItem",
+"name": "Charred Broccolini",
+"description": "Charcoal-blistered broccolini with preserved lemon and garlic crumbs"
+},
+{
+"@type": "MenuItem",
+"name": "Daikon Fondant",
+"description": "Dashi-braised daikon glazed in brown butter with parsley-lemon gremolata"
+},
+{
+"@type": "MenuItem",
+"name": "Japanese Eggplant Parmigiana",
+"description": "Binchotan-grilled eggplant layered with tomato, mozzarella and moromi miso"
+},
+{
+"@type": "MenuItem",
+"name": "Mushroom Donabe",
+"description": "Koshihikari rice cooked in a clay pot with roasted mushrooms, crisp garlic and scallion"
+},
+{
+"@type": "MenuItem",
+"name": "Bone-Marrow Garlic Rice",
+"description": "Garlic rice folded with roasted bone marrow, crisp garlic and scallion"
+},
+{
+"@type": "MenuItem",
+"name": "Pommes Mousseline",
+"description": "Silky whipped potatoes and cultured butter"
+}
+]
+},
+{
+"@type": "MenuSection",
+"name": "Desserts",
+"hasMenuItem": [
+{
+"@type": "MenuItem",
+"name": "Pandan Coconut Baked Alaska",
+"description": "Pandan and coconut sponge, mango sorbet and a crown of toasted meringue"
+},
+{
+"@type": "MenuItem",
+"name": "Mango & Crispy Coconut Rice",
+"description": "Crisp coconut rice, mango sorbet, vanilla-rum coconut anglaise and toasted coconut shards"
+},
+{
+"@type": "MenuItem",
+"name": "Matcha Tiramisu",
+"description": "Espresso-soaked sponge layered with mascarpone and dusted with matcha"
+},
+{
+"@type": "MenuItem",
+"name": "Ube Basque Cheesecake",
+"description": "Deeply burnished Basque cheesecake with a soft purple yam center"
+},
+{
+"@type": "MenuItem",
+"name": "Calamansi Soufflé",
+"description": "Warm calamansi soufflé with coconut crème anglaise and toasted rice ice cream"
+},
+{
+"@type": "MenuItem",
+"name": "Warm Chocolate Budino",
+"description": "Warm chocolate custard, olive oil, flaky sea salt and vanilla gelato"
+}
+]
+},
+{
+"@type": "MenuSection",
+"name": "The English Classics",
+"hasMenuItem": [
+{
+"@type": "MenuItem",
+"name": "Gold Label Wagyu Burger",
+"description": "Wagyu short rib, brisket and dry-aged ribeye blend, thick-cut brown-sugar bacon, sunny-side-up egg, aged American cheddar, heirloom tomato ketchup, Todd's Texas-style Vidalia onion jam and TE Special Sauce on homemade brioche."
+},
+{
+"@type": "MenuItem",
+"name": "The English Dip",
+"description": "Thinly shaved, aged ribeye of beef on a toasted sesame roll with horseradish aioli, slathered tableside with melted, flame-browned mountain raclette, served with rich oxtail jus for dipping."
+},
+{
+"@type": "MenuItem",
+"name": "Hand-Carved Wagyu Pastrami Tongue",
+"description": "Katz-style Wagyu beef tongue, pastrami-cured, slow-smoked and hand-carved, with housemade pickles. Presented beneath a smoking glass cloche, lifted tableside."
+}
+]
+}
+]
+}
+},
+{
+"@type": "FAQPage",
+"mainEntity": [
+{
+"@type": "Question",
+"name": "Do I need a reservation?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "For supper, yes. Tables release at noon, 30 days ahead. The bar keeps a handful of seats for walk-ins, and Late Night is by reservation or by the list."
+}
+},
+{
+"@type": "Question",
+"name": "What is Late Night?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "From 11pm the room turns from supper to cocktails and music, until 2am."
+}
+},
+{
+"@type": "Question",
+"name": "Who is behind Jade?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Jade Manila is independent, founded by Philippine partners, with Todd English as Culinary Partner."
+}
+},
+{
+"@type": "Question",
+"name": "Is there private dining?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Yes, for parties of 7 or more. Write to reservations@jademanila.com."
+}
+}
+]
+}
+]
+}
 </script>
 
 <script>
