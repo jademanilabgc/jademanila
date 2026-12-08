@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Members · VIP 100 · Jade Manila</title>
+<meta name="description" content="VIP 100, the private membership of Jade Manila. Members sign in here.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="VIP 100 · Jade Manila">
+<meta property="og:description" content="One hundred members. By invitation.">
+<meta property="og:image" content="https://jademanila.com/assets/img/vip/vip-hero.webp">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+<script>
+/* VIP 100 members' page.
+   Live mode needs a Supabase project: paste its Project URL and anon (public) key below.
+   Never paste the service_role key here: this file is public.
+   Left empty, the page runs as a labelled preview with sample data and sends nothing.
+   Setup steps and the database schema: Todd English Brand kit/Jade website v4/vip-login/SETUP.md */
+window.JADE_MEMBERS = { url: '', anonKey: '' };
+</script>
+<style>
+:root{
+  --noir:#08100d; --jade:#002415; --ivory:#f7f3ea; --sand:#eae3d6; --bone:#d7ccba;
+  --taupe:#b7ab98; --stone:#a49c8f; --gold:#dec293; --white:#fff;
+  --f-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --f-alt:"Figtree","Inter",ui-sans-serif,system-ui,sans-serif;
+  --gut:72px; --hl-h:51px;
+  color-scheme:dark;
+}
+@media (max-width:1100px){:root{--gut:40px}}
+@media (max-width:700px){:root{--gut:20px;--hl-h:34px}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--noir);color:var(--ivory);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit}
+[hidden]{display:none!important}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
+.label{font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;line-height:1.25;margin:0;color:var(--gold)}
+.hl{margin:0;line-height:0;color:var(--ivory)}
+.hl svg{height:var(--hl-h);width:auto;max-width:100%;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:54px;padding:0 24px;border-radius:2px;font-weight:600;font-size:13px;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .25s,color .25s,border-color .25s;white-space:nowrap}
+.btn:disabled{opacity:.55;cursor:default}
+.btn--gold{background:var(--gold);color:var(--noir)}
+.btn--gold:hover:not(:disabled){background:#ecd6ad}
+.btn--jade{background:var(--jade);color:var(--ivory)}
+.btn--jade:hover:not(:disabled){background:#013a22}
+.btn--ghost{background:transparent;border-color:var(--stone);color:var(--sand)}
+.btn--ghost:hover:not(:disabled){border-color:var(--sand)}
+.btn--sm{height:40px;padding:0 16px;font-size:11px}
+
+/* preview strip + header */
+.pv{background:var(--gold);color:var(--noir);font-size:12px;font-weight:600;letter-spacing:.03em;text-align:center;padding:9px 16px;margin:0}
+.top{height:100px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:block;color:var(--white);line-height:0}
+.brand svg{width:112px;height:auto}
+.top nav{display:flex;gap:26px;align-items:center}
+.top nav a,.top nav button{font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--sand);text-decoration:none;background:none;border:0;cursor:pointer;padding:0}
+.top nav a:hover,.top nav button:hover{color:var(--white)}
+
+/* views */
+.view{padding-block:40px 110px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:96px;align-items:center}
+.stack{display:flex;flex-direction:column;gap:28px;min-width:0}
+.hgroup{display:flex;flex-direction:column;gap:18px}
+.intro{font-family:var(--f-alt);font-size:19px;line-height:1.55;color:var(--sand);margin:0;max-width:560px}
+.small{font-size:13px;line-height:1.6;color:var(--taupe);margin:0}
+.small a,.small button{color:var(--gold);background:none;border:0;padding:0;font-size:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.arch{position:relative;margin:16px 16px 0}
+.arch img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 0 0}
+.arch::before{content:"";position:absolute;inset:-16px -16px 0;border:1px solid var(--gold);border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
+
+/* ivory form cards (same fields as the reservation form) */
+.card{background:var(--ivory);color:var(--jade);border-radius:14px;box-shadow:0 18px 48px rgba(0,0,0,.25);padding:32px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.card h2,.card h3{font-family:var(--f-alt);font-weight:400;font-size:26px;line-height:1.2;color:var(--noir);margin:0}
+.card .sub{font-size:13px;line-height:1.55;margin:-8px 0 0;color:#3d4a43}
+.row{display:grid;gap:14px}
+.row.c3{grid-template-columns:repeat(3,1fr)}.row.c2{grid-template-columns:repeat(2,1fr)}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field label{font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.ctl input,.ctl select,.ctl textarea{width:100%;height:52px;border:1px solid var(--taupe);border-radius:2px;background:transparent;color:var(--noir);font:400 14px/1.3 var(--f-body);padding:0 14px;appearance:none;-webkit-appearance:none;color-scheme:light}
+.ctl select{background-image:linear-gradient(45deg,transparent 50%,var(--jade) 50%),linear-gradient(135deg,var(--jade) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+.ctl textarea{height:84px;padding:14px;resize:vertical}
+.ctl input::placeholder,.ctl textarea::placeholder{color:var(--stone)}
+.ctl input:focus,.ctl select:focus,.ctl textarea:focus{outline:none;border-color:var(--jade);box-shadow:0 0 0 1px var(--jade)}
+.consent{display:flex;align-items:flex-start;gap:10px;font-size:11px;line-height:1.5}
+.consent input{width:16px;height:16px;margin:1px 0 0;accent-color:var(--jade);flex:none}
+.card .btn{width:100%}
+.msg{font-size:13px;line-height:1.55;padding:12px 14px;border-radius:2px;background:#e2ece4;color:var(--jade);margin:0}
+.msg.err{background:#f3e3df;color:#7a2a17}
+.view > .msg,.dark .msg{max-width:560px}
+
+/* member home */
+.home-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:64px;align-items:end;margin-bottom:64px}
+.mcard{position:relative;overflow:hidden;aspect-ratio:1.586;border-radius:16px;padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between;color:var(--ivory);
+  background:radial-gradient(ellipse 70% 90% at 92% 0%,rgba(222,194,147,.2),transparent 62%),linear-gradient(135deg,#053a26,#002415 55%,#03140d);
+  border:1px solid rgba(222,194,147,.6);box-shadow:0 26px 60px rgba(0,0,0,.5)}
+.mcard::after{content:"";position:absolute;right:28px;top:22px;bottom:-1px;width:120px;border:1px solid rgba(222,194,147,.28);border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
+.mcard .r1,.mcard .r3{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative;z-index:1}
+.mcard .brand{color:var(--gold)}
+.mcard .brand svg{width:84px}
+.mcard .no{font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--gold)}
+.mcard .nm{position:relative;z-index:1;font-family:var(--f-alt);font-size:25px;line-height:1.2;margin:0}
+.mcard .r3{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--bone);align-items:flex-end}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.band{margin-top:80px;display:flex;flex-direction:column;gap:28px}
+.band h2{font-family:var(--f-alt);font-weight:400;font-size:30px;line-height:1.2;margin:0}
+.band .label + h2{margin-top:-14px}
+.events{list-style:none;margin:0;padding:0;border-top:1px solid var(--jade)}
+.events li{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--jade)}
+.events time{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);line-height:1.5}
+.events h3{font-family:var(--f-alt);font-weight:400;font-size:21px;line-height:1.25;margin:0}
+.events p{font-size:13px;line-height:1.55;color:var(--stone);margin:4px 0 0}
+.events .btn.on{background:var(--gold);color:var(--noir);border-color:var(--gold)}
+.pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;list-style:none;margin:0;padding:0}
+.piece{background:var(--jade);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.piece img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.piece .d{padding:16px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.piece .k{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0}
+.piece h3{font-family:var(--f-alt);font-weight:400;font-size:21px;line-height:1.2;margin:0}
+.piece p{font-size:13px;line-height:1.55;color:var(--stone);margin:0;flex:1}
+.piece .btn{margin-top:8px;align-self:flex-start}
+.piece .btn.on{background:var(--gold);color:var(--noir);border-color:var(--gold)}
+.reqs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--jade)}
+.reqs li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--jade);font-size:13px;color:var(--bone)}
+.reqs b{font-weight:600;color:var(--ivory)}
+.reqs span{color:var(--gold);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.empty{font-size:13px;color:var(--stone);margin:0}
+
+.foot{padding-block:36px;border-top:1px solid var(--jade);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11px;color:var(--stone)}
+.foot p{margin:0}.foot a{color:var(--stone)}
+
+@media (max-width:1000px){
+  .split,.home-head{grid-template-columns:1fr;gap:56px}
+  .split .arch{max-width:320px;order:-1}
+  .panels{grid-template-columns:1fr}
+  .home-head .mcard{max-width:420px}
+}
+@media (max-width:640px){
+  .card{padding:24px 20px}.row.c3,.row.c2{grid-template-columns:1fr}
+  .events li{grid-template-columns:1fr;gap:10px}
+  .top{height:84px}.brand svg{width:92px}.top nav{gap:20px}.top nav a,.top nav button{white-space:nowrap}.top nav .opt{display:none}
+}
+</style>
+</head>
+<body>
+<p class="pv" id="pv" hidden>Preview with sample data. Nothing you enter on this page is sent or saved.</p>
+<header class="top wrap">
+  <a class="brand" href="../" aria-label="Jade Manila, home"><svg aria-hidden="true" focusable="false" width="135" height="51" viewBox="0 0 135 51" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M39.0898 42.77L36.8098 47.58L34.5198 42.77H32.5298V50.64H34.1398V45.33L36.2298 49.84H37.3898L39.4798 45.33V50.64H41.0798V42.77H39.0998H39.0898Z" fill="currentColor"/><path d="M52.1099 42.77H50.2799L46.8599 50.64H48.6899L49.3099 49.11H52.9499L53.5699 50.64H55.4699L52.1099 42.77ZM49.8999 47.69L51.1499 44.63L52.3899 47.69H49.8999Z" fill="currentColor"/><path d="M66.6797 42.77V47.83L62.8597 42.77H61.2397V50.64H62.9397V45.59L66.7497 50.64H68.3697V42.77H66.6797Z" fill="currentColor"/><path d="M75.0498 42.77V50.64H76.8198V42.77H75.0498Z" fill="currentColor"/><path d="M85.29 49.09V42.77H83.52V50.64H88.67V49.09H85.3H85.29Z" fill="currentColor"/><path d="M99.0596 42.77H97.2296L93.8096 50.64H95.6396L96.2596 49.11H99.8996L100.52 50.64H102.42L99.0596 42.77ZM96.8496 47.69L98.0996 44.63L99.3396 47.69H96.8596H96.8496Z" fill="currentColor"/><path d="M99.3001 9.66C98.1501 6.35 95.8401 3.86 92.7601 2.27C89.9101 0.79 86.8301 0.04 83.5701 0.03L73.3701 0L73.8501 2.45V28.34L73.3501 30.97L84.0701 30.95C89.8101 30.95 95.5301 28.4 98.2801 23.32C100.55 19.12 100.86 14.15 99.3001 9.66ZM94.1301 23.23C92.3701 27.7 88.3901 30.12 83.7401 30.11H78.5601L78.3301 26.19V4.11L78.4301 0.84L83.9201 0.88C86.7301 0.9 89.4301 1.98 91.4801 3.9C93.0401 5.36 94.0601 7.21 94.6701 9.27C96.0201 13.85 95.9001 18.74 94.1401 23.23H94.1301Z" fill="currentColor"/><path d="M60.6803 30.97L47.3003 0H46.2903L34.9103 26.75C34.2503 28.3 33.5203 29.54 32.5303 30.97H36.5703C35.6503 30.24 35.4103 29.43 35.6303 28.38L37.1503 24.15L39.0603 19.66H50.9703L51.8203 21.68L54.3703 28.29C54.7003 29.14 55.2303 30.19 54.8603 30.97H60.6803ZM39.6903 18.16L45.0303 5.58L50.3303 18.16H39.6803H39.6903Z" fill="currentColor"/><path d="M14.8202 -9.76585e-06L15.3002 2.44999V21.33C15.3002 24.61 15.0202 28.76 12.1002 29.88C9.08023 31.04 4.77023 30.22 4.06023 27.03L3.54023 24.7C3.32023 23.73 2.67023 22.82 1.54023 22.76L-0.00976562 22.68L0.670234 26.06C1.70023 31.14 8.56023 32.05 13.3302 30.8C13.8902 30.65 14.4002 30.47 14.8702 30.24C18.5002 28.52 19.7102 24.64 19.7102 20.41L19.7402 3.57999C19.7402 2.37999 19.8302 -0.0100098 19.8302 -0.0100098H14.8002L14.8202 -9.76585e-06Z" fill="currentColor"/><path d="M133.59 26.84L133.51 26.99C132.76 28.44 131.34 29.43 129.72 29.61C129.71 29.61 129.7 29.61 129.69 29.61C125.77 30.03 121.96 30.12 118.02 30.12L118.08 16C121.82 16.05 122.03 16.13 124.19 16.28C124.2 16.28 124.21 16.28 124.22 16.28C125.84 16.4 127.26 17.04 128.01 17.97L128.09 18.06L129.01 18.15V12.77L128.09 12.86L128.01 12.95C127.26 13.88 125.84 14.52 124.22 14.64C124.21 14.64 124.2 14.64 124.19 14.64C122.03 14.79 121.82 14.87 118.08 14.92L118.02 0.800001C121.96 0.800001 125.78 0.900001 129.69 1.31C129.7 1.31 129.71 1.31 129.72 1.31C131.34 1.49 132.76 2.49 133.51 3.93L133.59 4.08L134.66 4.25L134.94 -0.0299988H112.94L113.37 2.42V15.44V28.31L112.94 30.94H134.94L134.66 26.64L133.59 26.81V26.84Z" fill="currentColor"/></svg></a>
+  <nav aria-label="Members"><a class="opt" href="../#vip-100">VIP 100</a><a href="../">Back to Jade</a><button type="button" id="signOut" hidden>Sign out</button></nav>
+</header>
+
+<main>
+<!-- ============ SIGN IN ============ -->
+<section class="view wrap" id="v-signin" aria-labelledby="h-signin">
+  <div class="split">
+    <div class="stack">
+      <div class="hgroup"><p class="label">VIP 100 &middot; Members</p><h1 class="hl" id="h-signin"><svg aria-hidden="true" focusable="false" width="326" height="51" viewBox="0 0 326 51" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M0 0.7L8.26 0.7L17.22 37.94L24.92 0.7L33.32 0.7L33.32 1.4L30.52 1.4L30.52 49L33.32 49L33.32 49.7L22.12 49.7L22.12 49L24.92 49L24.92 4.13L15.47 49.7L14.35 49.7L3.85 6.16L3.85 49L6.65 49L6.65 49.7L0 49.7L0 49C2.24 49 3.15 48.09 3.15 46.9L3.15 3.5C3.15 2.31 2.24 1.4 0 1.4L0 0.7ZM57.837 0.7L57.837 10.5L57.137 10.5C57.137 5.46 55.107 1.4 52.587 1.4L45.937 1.4L45.937 24.85L50.137 24.85C51.677 24.85 52.937 22.33 52.937 19.25L53.637 19.25L53.637 31.15L52.937 31.15C52.937 28.07 51.677 25.55 50.137 25.55L45.937 25.55L45.937 49L52.587 49C55.107 49 57.137 44.94 57.137 39.9L57.837 39.9L57.837 49.7L37.537 49.7L37.537 49L40.337 49L40.337 1.4L37.537 1.4L37.537 0.7L57.837 0.7ZM61.517 0.7L69.777 0.7L78.737 37.94L86.437 0.7L94.837 0.7L94.837 1.4L92.037 1.4L92.037 49L94.837 49L94.837 49.7L83.637 49.7L83.637 49L86.437 49L86.437 4.13L76.987 49.7L75.867 49.7L65.367 6.16L65.367 49L68.167 49L68.167 49.7L61.517 49.7L61.517 49C63.757 49 64.667 48.09 64.667 46.9L64.667 3.5C64.667 2.31 63.757 1.4 61.517 1.4L61.517 0.7ZM98.517 49L101.317 49L101.317 1.4L98.517 1.4L98.517 0.7L109.717 0.7C117.277 0.7 122.317 5.74 122.317 11.9L122.317 13.3C122.317 19.88 116.647 22.89 111.817 24.15C116.647 25.41 123.017 28.42 123.017 35L123.017 38.5C123.017 44.66 117.977 49.7 110.417 49.7L98.517 49.7L98.517 49ZM117.417 38.5L117.417 35C117.417 28.77 113.567 24.5 109.717 24.5L106.917 24.5L106.917 49L110.417 49C114.267 49 117.417 44.31 117.417 38.5ZM116.717 13.3L116.717 11.9C116.717 6.09 113.567 1.4 109.717 1.4L106.917 1.4L106.917 23.8L109.717 23.8C113.567 23.8 116.717 19.53 116.717 13.3ZM146.997 0.7L146.997 10.5L146.297 10.5C146.297 5.46 144.267 1.4 141.747 1.4L135.097 1.4L135.097 24.85L139.297 24.85C140.837 24.85 142.097 22.33 142.097 19.25L142.797 19.25L142.797 31.15L142.097 31.15C142.097 28.07 140.837 25.55 139.297 25.55L135.097 25.55L135.097 49L141.747 49C144.267 49 146.297 44.94 146.297 39.9L146.997 39.9L146.997 49.7L126.697 49.7L126.697 49L129.497 49L129.497 1.4L126.697 1.4L126.697 0.7L146.997 0.7ZM162.849 25.9L160.049 25.9L160.049 49L162.849 49L162.849 49.7L151.649 49.7L151.649 49L154.449 49L154.449 1.4L151.649 1.4L151.649 0.7L162.849 0.7C170.409 0.7 175.449 5.74 175.449 11.9L175.449 14.7C175.449 19.88 171.809 24.29 166.209 25.55C171.809 26.81 175.449 31.22 175.449 36.4L175.449 45.85C175.449 47.18 176.079 48.23 176.849 48.23C177.619 48.23 178.249 47.18 178.249 45.85L178.949 45.85C178.949 48.37 176.919 50.4 174.399 50.4C171.879 50.4 169.849 48.37 169.849 45.85L169.849 36.4C169.849 30.59 166.699 25.9 162.849 25.9ZM162.849 1.4L160.049 1.4L160.049 25.2L162.849 25.2C166.699 25.2 169.849 20.51 169.849 14.7L169.849 11.9C169.849 6.09 166.699 1.4 162.849 1.4ZM182.629 49.7L182.629 38.5L183.329 38.5C183.329 44.59 187.388 49.49 192.008 49.49C195.788 49.49 198.448 45.57 198.448 40.6C198.448 27.65 182.629 26.6 182.629 11.9C182.629 5.32 186.129 -0 192.358 -0C195.578 -0 197.888 1.26 199.498 3.22C200.548 3.22 201.388 2.38 201.388 0.7L202.088 0.7L202.088 11.2L201.388 11.2C201.388 5.53 197.678 0.91 193.408 0.91C189.628 0.91 187.668 4.13 187.668 9.1C187.668 22.19 203.488 23.24 203.488 37.8C203.488 44.73 199.638 50.4 193.058 50.4C189.278 50.4 186.548 48.79 184.799 46.2C184.029 46.48 183.329 47.46 183.329 49.7L182.629 49.7ZM218.348 39.2L218.348 11.2C218.348 5.04 223.038 0 229.548 0C236.058 0 240.748 5.04 240.748 11.2L240.748 39.2C240.748 45.36 236.058 50.4 229.548 50.4C223.038 50.4 218.348 45.36 218.348 39.2ZM235.148 39.2L235.148 11.2C235.148 5.39 233.048 0.7 229.548 0.7C226.048 0.7 223.948 5.39 223.948 11.2L223.948 39.2C223.948 45.01 226.048 49.7 229.548 49.7C233.048 49.7 235.148 45.01 235.148 39.2ZM245.926 0.7L253.416 0.7L266.436 35.56L266.436 1.4L263.636 1.4L263.636 0.7L270.286 0.7L270.286 1.4C268.046 1.4 267.136 2.31 267.136 3.5L267.136 49.7L266.016 49.7L249.776 6.09L249.776 49L252.576 49L252.576 49.7L245.926 49.7L245.926 49C248.166 49 249.076 48.09 249.076 46.9L249.076 3.5C249.076 2.31 248.166 1.4 245.926 1.4L245.926 0.7ZM294.266 49.7L273.966 49.7L273.966 49L276.766 49L276.766 1.4L273.966 1.4L273.966 0.7L285.166 0.7L285.166 1.4L282.366 1.4L282.366 49L289.016 49C291.536 49 293.566 44.94 293.566 39.9L294.266 39.9L294.266 49.7ZM305.436 49L308.236 49L308.236 27.72L300.746 1.4L297.946 1.4L297.946 0.7L309.146 0.7L309.146 1.4L306.346 1.4L313.486 26.6L321.046 1.4L318.316 1.4L318.316 0.7L325.176 0.7L325.176 1.4C322.726 1.4 321.396 2.59 320.976 3.99L313.836 27.79L313.836 49L316.636 49L316.636 49.7L305.436 49.7L305.436 49Z"/></svg><span class="sr">Members only</span></h1></div>
+      <p class="intro">For the hundred. Sign in with the email the house has on file. We send a one-time link: no password to keep.</p>
+      <form class="card" id="signinForm" novalidate>
+        <h2>Sign in</h2>
+        <div class="field"><label for="si-email">Email</label><div class="ctl"><input id="si-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div></div>
+        <button class="btn btn--jade" type="submit">Send my link</button>
+        <p class="msg" id="siMsg" hidden></p>
+        <button class="btn btn--ghost" type="button" id="sampleBtn" style="color:var(--jade);border-color:var(--taupe)" hidden>Open the sample member&rsquo;s page</button>
+      </form>
+      <p class="small">Not a member yet? <a href="#request">Request an invitation</a>.</p>
+    </div>
+    <div class="arch"><img src="../assets/img/vip/vip-hero.webp" width="1200" height="800" alt="A jade-green invitation sealed with the vine emblem"></div>
+  </div>
+</section>
+
+<!-- ============ REQUEST AN INVITATION ============ -->
+<section class="view wrap" id="v-request" aria-labelledby="h-request" hidden>
+  <div class="split">
+    <div class="stack">
+      <div class="hgroup"><p class="label">VIP 100 &middot; By invitation</p><h1 class="hl" id="h-request"><svg aria-hidden="true" focusable="false" width="473" height="51" viewBox="0 0 473 51" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M11.2 28.7L8.4 28.7L8.4 49L11.2 49L11.2 49.7L0 49.7L0 49L2.8 49L2.8 1.4L0 1.4L0 0.7L11.2 0.7C18.76 0.7 23.8 5.74 23.8 11.9L23.8 17.5C23.8 23.66 18.76 28.7 11.2 28.7ZM11.2 1.4L8.4 1.4L8.4 28L11.2 28C15.05 28 18.2 23.31 18.2 17.5L18.2 11.9C18.2 6.09 15.05 1.4 11.2 1.4ZM49.88 3.5L49.88 39.2C49.88 45.36 46.1 50.4 41.48 50.4C34.97 50.4 30.28 45.36 30.28 39.2L30.28 1.4L27.48 1.4L27.48 0.7L38.68 0.7L38.68 1.4L35.88 1.4L35.88 39.2C35.88 45.01 37.98 49.7 41.48 49.7C45.75 49.7 49.18 45.01 49.18 39.2L49.18 1.4L46.38 1.4L46.38 0.7L53.03 0.7L53.03 1.4C50.79 1.4 49.88 2.31 49.88 3.5ZM56.71 0.7L81.91 0.7L81.91 10.5L81.21 10.5C81.21 5.46 79.18 1.4 76.66 1.4L72.11 1.4L72.11 49L74.91 49L74.91 49.7L63.71 49.7L63.71 49L66.51 49L66.51 1.4L61.96 1.4C59.44 1.4 57.41 5.46 57.41 10.5L56.71 10.5L56.71 0.7ZM92.77 49.7L92.77 49C95.01 49 96.34 47.95 96.69 46.34L106.49 0L107.61 0L118.39 49L121.19 49L121.19 49.7L109.85 49.7L109.85 49L112.65 49L109.71 35.35L99.7 35.35L96.83 49L99.49 49L99.49 49.7L92.77 49.7ZM104.6 12.39L99.84 34.65L109.57 34.65L104.6 12.39ZM132.05 0.7L139.54 0.7L152.56 35.56L152.56 1.4L149.76 1.4L149.76 0.7L156.41 0.7L156.41 1.4C154.17 1.4 153.26 2.31 153.26 3.5L153.26 49.7L152.14 49.7L135.9 6.09L135.9 49L138.7 49L138.7 49.7L132.05 49.7L132.05 49C134.29 49 135.2 48.09 135.2 46.9L135.2 3.5C135.2 2.31 134.29 1.4 132.05 1.4L132.05 0.7ZM160.09 49.7L160.09 49C162.33 49 163.66 47.95 164.01 46.34L173.81 0L174.93 0L185.71 49L188.51 49L188.51 49.7L177.17 49.7L177.17 49L179.97 49L177.03 35.35L167.02 35.35L164.15 49L166.81 49L166.81 49.7L160.09 49.7ZM171.92 12.39L167.16 34.65L176.89 34.65L171.92 12.39ZM192.19 0.7L200.45 0.7L209.41 37.94L217.11 0.7L225.51 0.7L225.51 1.4L222.71 1.4L222.71 49L225.51 49L225.51 49.7L214.31 49.7L214.31 49L217.11 49L217.11 4.13L207.66 49.7L206.54 49.7L196.04 6.16L196.04 49L198.84 49L198.84 49.7L192.19 49.7L192.19 49C194.43 49 195.34 48.09 195.34 46.9L195.34 3.5C195.34 2.31 194.43 1.4 192.19 1.4L192.19 0.7ZM250.027 0.7L250.027 10.5L249.327 10.5C249.327 5.46 247.297 1.4 244.777 1.4L238.127 1.4L238.127 24.85L242.327 24.85C243.867 24.85 245.127 22.33 245.127 19.25L245.827 19.25L245.827 31.15L245.127 31.15C245.127 28.07 243.867 25.55 242.327 25.55L238.127 25.55L238.127 49L244.777 49C247.297 49 249.327 44.94 249.327 39.9L250.027 39.9L250.027 49.7L229.727 49.7L229.727 49L232.527 49L232.527 1.4L229.727 1.4L229.727 0.7L250.027 0.7ZM276.087 49L276.087 49.7L264.887 49.7L264.887 49L267.687 49L267.687 1.4L264.887 1.4L264.887 0.7L285.187 0.7L285.187 10.5L284.487 10.5C284.487 5.46 282.457 1.4 279.937 1.4L273.287 1.4L273.287 24.85L277.487 24.85C279.027 24.85 280.287 22.33 280.287 19.25L280.987 19.25L280.987 31.15L280.287 31.15C280.287 28.07 279.027 25.55 277.487 25.55L273.287 25.55L273.287 49L276.087 49ZM290.006 39.2L290.006 11.2C290.006 5.04 294.696 0 301.206 0C307.716 0 312.406 5.04 312.406 11.2L312.406 39.2C312.406 45.36 307.716 50.4 301.206 50.4C294.696 50.4 290.006 45.36 290.006 39.2ZM306.806 39.2L306.806 11.2C306.806 5.39 304.706 0.7 301.206 0.7C297.706 0.7 295.606 5.39 295.606 11.2L295.606 39.2C295.606 45.01 297.706 49.7 301.206 49.7C304.706 49.7 306.806 45.01 306.806 39.2ZM329.134 25.9L326.334 25.9L326.334 49L329.134 49L329.134 49.7L317.934 49.7L317.934 49L320.734 49L320.734 1.4L317.934 1.4L317.934 0.7L329.134 0.7C336.694 0.7 341.734 5.74 341.734 11.9L341.734 14.7C341.734 19.88 338.094 24.29 332.494 25.55C338.094 26.81 341.734 31.22 341.734 36.4L341.734 45.85C341.734 47.18 342.364 48.23 343.134 48.23C343.904 48.23 344.534 47.18 344.534 45.85L345.234 45.85C345.234 48.37 343.204 50.4 340.684 50.4C338.164 50.4 336.134 48.37 336.134 45.85L336.134 36.4C336.134 30.59 332.984 25.9 329.134 25.9ZM329.134 1.4L326.334 1.4L326.334 25.2L329.134 25.2C332.984 25.2 336.134 20.51 336.134 14.7L336.134 11.9C336.134 6.09 332.984 1.4 329.134 1.4ZM376.704 38.01L384.474 1.4L381.674 1.4L381.674 0.7L388.534 0.7L388.534 1.4C386.294 1.4 384.964 2.45 384.614 4.06L374.814 50.4L373.694 50.4L368.514 27.09L363.614 50.4L362.494 50.4L351.714 1.4L348.914 1.4L348.914 0.7L377.334 0.7L377.334 1.4C375.094 1.4 373.764 2.45 373.414 4.06L371.314 13.79L376.704 38.01ZM365.504 38.01L368.164 25.41L362.914 1.4L357.454 1.4L365.504 38.01ZM373.274 1.4L368.654 1.4L370.964 12.11L373.274 1.4ZM387.034 49.7L387.034 49C389.274 49 390.604 47.95 390.954 46.34L400.754 0L401.874 0L412.654 49L415.454 49L415.454 49.7L404.114 49.7L404.114 49L406.914 49L403.974 35.35L393.964 35.35L391.094 49L393.754 49L393.754 49.7L387.034 49.7ZM398.864 12.39L394.104 34.65L403.834 34.65L398.864 12.39ZM428.782 25.9L425.982 25.9L425.982 49L428.782 49L428.782 49.7L417.582 49.7L417.582 49L420.382 49L420.382 1.4L417.582 1.4L417.582 0.7L428.782 0.7C436.342 0.7 441.382 5.74 441.382 11.9L441.382 14.7C441.382 19.88 437.742 24.29 432.142 25.55C437.742 26.81 441.382 31.22 441.382 36.4L441.382 45.85C441.382 47.18 442.012 48.23 442.782 48.23C443.552 48.23 444.182 47.18 444.182 45.85L444.882 45.85C444.882 48.37 442.852 50.4 440.332 50.4C437.812 50.4 435.782 48.37 435.782 45.85L435.782 36.4C435.782 30.59 432.632 25.9 428.782 25.9ZM428.782 1.4L425.982 1.4L425.982 25.2L428.782 25.2C432.632 25.2 435.782 20.51 435.782 14.7L435.782 11.9C435.782 6.09 432.632 1.4 428.782 1.4ZM448.562 49L451.362 49L451.362 1.4L448.562 1.4L448.562 0.7L459.762 0.7C467.322 0.7 472.362 5.74 472.362 11.9L472.362 38.5C472.362 44.66 467.322 49.7 459.762 49.7L448.562 49.7L448.562 49ZM466.762 38.5L466.762 11.9C466.762 6.09 463.612 1.4 459.762 1.4L456.962 1.4L456.962 49L459.762 49C463.612 49 466.762 44.31 466.762 38.5Z"/></svg><span class="sr">Put a name forward</span></h1></div>
+      <p class="intro">Tell the house who you are. If a member put your name forward, say who. Every request is read, and answered in the house&rsquo;s own time.</p>
+      <form class="card" id="inviteForm" novalidate>
+        <h2>Request an invitation</h2>
+        <div class="row c2">
+          <div class="field"><label for="iv-name">Name</label><div class="ctl"><input id="iv-name" name="full_name" type="text" autocomplete="name" placeholder="Your full name" required></div></div>
+          <div class="field"><label for="iv-email">Email</label><div class="ctl"><input id="iv-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div></div>
+        </div>
+        <div class="row c2">
+          <div class="field"><label for="iv-phone">Mobile</label><div class="ctl"><input id="iv-phone" name="phone" type="tel" autocomplete="tel" placeholder="+63 917 000 0000"></div></div>
+          <div class="field"><label for="iv-prop">Put forward by</label><div class="ctl"><input id="iv-prop" name="proposer" type="text" placeholder="A member's name, if any"></div></div>
+        </div>
+        <div class="field"><label for="iv-about">About you</label><div class="ctl"><textarea id="iv-about" name="about" placeholder="What you do, and what brings you to Jade"></textarea></div></div>
+        <label class="consent" for="iv-consent"><input id="iv-consent" name="consent" type="checkbox" required> I agree that Jade Manila may keep these details to consider my request, under the Philippine Data Privacy Act of 2012. I am 21 or over.</label>
+        <button class="btn btn--jade" type="submit">Send my request</button>
+        <p class="msg" id="ivMsg" hidden></p>
+      </form>
+      <p class="small">Already a member? <a href="#signin">Sign in</a>.</p>
+    </div>
+    <div class="arch"><img src="../assets/img/vip/watch.webp" width="640" height="640" alt="A gold dress watch with a green jade dial"></div>
+  </div>
+</section>
+
+<!-- ============ MEMBER HOME ============ -->
+<section class="view wrap" id="v-home" aria-labelledby="h-home" hidden>
+  <div class="home-head">
+    <div class="stack">
+      <div class="hgroup"><p class="label">VIP 100 &middot; Members</p><h1 class="hl" id="h-home"><svg aria-hidden="true" focusable="false" width="327" height="51" viewBox="0 0 327 51" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M27.79 38.01L35.56 1.4L32.76 1.4L32.76 0.7L39.62 0.7L39.62 1.4C37.38 1.4 36.05 2.45 35.7 4.06L25.9 50.4L24.78 50.4L19.6 27.09L14.7 50.4L13.58 50.4L2.8 1.4L0 1.4L0 0.7L28.42 0.7L28.42 1.4C26.18 1.4 24.85 2.45 24.5 4.06L22.4 13.79L27.79 38.01ZM16.59 38.01L19.25 25.41L14 1.4L8.54 1.4L16.59 38.01ZM24.36 1.4L19.74 1.4L22.05 12.11L24.36 1.4ZM63.6 0.7L63.6 10.5L62.9 10.5C62.9 5.46 60.87 1.4 58.35 1.4L51.7 1.4L51.7 24.85L55.9 24.85C57.44 24.85 58.7 22.33 58.7 19.25L59.4 19.25L59.4 31.15L58.7 31.15C58.7 28.07 57.44 25.55 55.9 25.55L51.7 25.55L51.7 49L58.35 49C60.87 49 62.9 44.94 62.9 39.9L63.6 39.9L63.6 49.7L43.3 49.7L43.3 49L46.1 49L46.1 1.4L43.3 1.4L43.3 0.7L63.6 0.7ZM88.551 49.7L68.251 49.7L68.251 49L71.051 49L71.051 1.4L68.251 1.4L68.251 0.7L79.451 0.7L79.451 1.4L76.651 1.4L76.651 49L83.301 49C85.821 49 87.851 44.94 87.851 39.9L88.551 39.9L88.551 49.7ZM111.131 39.2L111.831 39.2L111.831 49.7L111.131 49.7C111.131 48.02 110.291 47.18 109.311 47.18C107.771 49.14 105.671 50.4 102.731 50.4C96.921 50.4 92.231 45.36 92.231 39.2L92.231 11.2C92.231 5.04 96.921 -0 102.731 -0C105.671 -0 107.771 1.19 109.311 3.22C110.291 3.22 111.131 2.38 111.131 0.7L111.831 0.7L111.831 11.2L111.131 11.2C111.131 5.18 107.561 0.7 103.431 0.7C99.931 0.7 97.831 5.39 97.831 11.2L97.831 39.2C97.831 45.01 99.931 49.7 103.431 49.7C107.561 49.7 111.131 45.22 111.131 39.2ZM115.511 39.2L115.511 11.2C115.511 5.04 120.201 0 126.711 0C133.221 0 137.911 5.04 137.911 11.2L137.911 39.2C137.911 45.36 133.221 50.4 126.711 50.4C120.201 50.4 115.511 45.36 115.511 39.2ZM132.311 39.2L132.311 11.2C132.311 5.39 130.211 0.7 126.711 0.7C123.211 0.7 121.111 5.39 121.111 11.2L121.111 39.2C121.111 45.01 123.211 49.7 126.711 49.7C130.211 49.7 132.311 45.01 132.311 39.2ZM143.089 0.7L151.349 0.7L160.309 37.94L168.009 0.7L176.409 0.7L176.409 1.4L173.609 1.4L173.609 49L176.409 49L176.409 49.7L165.209 49.7L165.209 49L168.009 49L168.009 4.13L158.559 49.7L157.439 49.7L146.939 6.16L146.939 49L149.739 49L149.739 49.7L143.089 49.7L143.089 49C145.329 49 146.239 48.09 146.239 46.9L146.239 3.5C146.239 2.31 145.329 1.4 143.089 1.4L143.089 0.7ZM200.926 0.7L200.926 10.5L200.226 10.5C200.226 5.46 198.196 1.4 195.676 1.4L189.026 1.4L189.026 24.85L193.226 24.85C194.766 24.85 196.026 22.33 196.026 19.25L196.726 19.25L196.726 31.15L196.026 31.15C196.026 28.07 194.766 25.55 193.226 25.55L189.026 25.55L189.026 49L195.676 49C198.196 49 200.226 44.94 200.226 39.9L200.926 39.9L200.926 49.7L180.626 49.7L180.626 49L183.426 49L183.426 1.4L180.626 1.4L180.626 0.7L200.926 0.7ZM215.786 49L218.586 49L218.586 1.4L215.786 1.4L215.786 0.7L226.986 0.7C234.546 0.7 239.586 5.74 239.586 11.9L239.586 13.3C239.586 19.88 233.916 22.89 229.086 24.15C233.916 25.41 240.286 28.42 240.286 35L240.286 38.5C240.286 44.66 235.246 49.7 227.686 49.7L215.786 49.7L215.786 49ZM234.686 38.5L234.686 35C234.686 28.77 230.836 24.5 226.986 24.5L224.186 24.5L224.186 49L227.686 49C231.536 49 234.686 44.31 234.686 38.5ZM233.986 13.3L233.986 11.9C233.986 6.09 230.836 1.4 226.986 1.4L224.186 1.4L224.186 23.8L226.986 23.8C230.836 23.8 233.986 19.53 233.986 13.3ZM243.966 49.7L243.966 49C246.206 49 247.536 47.95 247.886 46.34L257.686 0L258.806 0L269.586 49L272.386 49L272.386 49.7L261.046 49.7L261.046 49L263.846 49L260.906 35.35L250.896 35.35L248.026 49L250.686 49L250.686 49.7L243.966 49.7ZM255.796 12.39L251.036 34.65L260.766 34.65L255.796 12.39ZM294.966 39.2L295.666 39.2L295.666 49.7L294.966 49.7C294.966 48.02 294.126 47.18 293.146 47.18C291.606 49.14 289.506 50.4 286.566 50.4C280.756 50.4 276.066 45.36 276.066 39.2L276.066 11.2C276.066 5.04 280.756 -0 286.566 -0C289.506 -0 291.606 1.19 293.146 3.22C294.126 3.22 294.966 2.38 294.966 0.7L295.666 0.7L295.666 11.2L294.966 11.2C294.966 5.18 291.396 0.7 287.266 0.7C283.766 0.7 281.666 5.39 281.666 11.2L281.666 39.2C281.666 45.01 283.766 49.7 287.266 49.7C291.396 49.7 294.966 45.22 294.966 39.2ZM299.346 0.7L310.546 0.7L310.546 1.4L307.746 1.4L307.746 26.25L320.906 1.4L318.316 1.4L318.316 0.7L325.176 0.7L325.176 1.4C322.096 1.4 321.186 2.38 320.486 3.71L313.556 16.8L323.916 49L326.716 49L326.716 49.7L315.586 49.7L315.586 49L318.316 49L309.986 23.45L307.746 27.65L307.746 49L310.546 49L310.546 49.7L299.346 49.7L299.346 49L302.146 49L302.146 1.4L299.346 1.4L299.346 0.7Z"/></svg><span class="sr">Welcome back</span></h1></div>
+      <p class="intro" id="greet">Your table, your door and the Collection, in one place.</p>
+    </div>
+    <div class="mcard" aria-label="Your membership card">
+      <div class="r1"><span class="brand"><svg aria-hidden="true" focusable="false" width="135" height="51" viewBox="0 0 135 51" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M39.0898 42.77L36.8098 47.58L34.5198 42.77H32.5298V50.64H34.1398V45.33L36.2298 49.84H37.3898L39.4798 45.33V50.64H41.0798V42.77H39.0998H39.0898Z" fill="currentColor"/><path d="M52.1099 42.77H50.2799L46.8599 50.64H48.6899L49.3099 49.11H52.9499L53.5699 50.64H55.4699L52.1099 42.77ZM49.8999 47.69L51.1499 44.63L52.3899 47.69H49.8999Z" fill="currentColor"/><path d="M66.6797 42.77V47.83L62.8597 42.77H61.2397V50.64H62.9397V45.59L66.7497 50.64H68.3697V42.77H66.6797Z" fill="currentColor"/><path d="M75.0498 42.77V50.64H76.8198V42.77H75.0498Z" fill="currentColor"/><path d="M85.29 49.09V42.77H83.52V50.64H88.67V49.09H85.3H85.29Z" fill="currentColor"/><path d="M99.0596 42.77H97.2296L93.8096 50.64H95.6396L96.2596 49.11H99.8996L100.52 50.64H102.42L99.0596 42.77ZM96.8496 47.69L98.0996 44.63L99.3396 47.69H96.8596H96.8496Z" fill="currentColor"/><path d="M99.3001 9.66C98.1501 6.35 95.8401 3.86 92.7601 2.27C89.9101 0.79 86.8301 0.04 83.5701 0.03L73.3701 0L73.8501 2.45V28.34L73.3501 30.97L84.0701 30.95C89.8101 30.95 95.5301 28.4 98.2801 23.32C100.55 19.12 100.86 14.15 99.3001 9.66ZM94.1301 23.23C92.3701 27.7 88.3901 30.12 83.7401 30.11H78.5601L78.3301 26.19V4.11L78.4301 0.84L83.9201 0.88C86.7301 0.9 89.4301 1.98 91.4801 3.9C93.0401 5.36 94.0601 7.21 94.6701 9.27C96.0201 13.85 95.9001 18.74 94.1401 23.23H94.1301Z" fill="currentColor"/><path d="M60.6803 30.97L47.3003 0H46.2903L34.9103 26.75C34.2503 28.3 33.5203 29.54 32.5303 30.97H36.5703C35.6503 30.24 35.4103 29.43 35.6303 28.38L37.1503 24.15L39.0603 19.66H50.9703L51.8203 21.68L54.3703 28.29C54.7003 29.14 55.2303 30.19 54.8603 30.97H60.6803ZM39.6903 18.16L45.0303 5.58L50.3303 18.16H39.6803H39.6903Z" fill="currentColor"/><path d="M14.8202 -9.76585e-06L15.3002 2.44999V21.33C15.3002 24.61 15.0202 28.76 12.1002 29.88C9.08023 31.04 4.77023 30.22 4.06023 27.03L3.54023 24.7C3.32023 23.73 2.67023 22.82 1.54023 22.76L-0.00976562 22.68L0.670234 26.06C1.70023 31.14 8.56023 32.05 13.3302 30.8C13.8902 30.65 14.4002 30.47 14.8702 30.24C18.5002 28.52 19.7102 24.64 19.7102 20.41L19.7402 3.57999C19.7402 2.37999 19.8302 -0.0100098 19.8302 -0.0100098H14.8002L14.8202 -9.76585e-06Z" fill="currentColor"/><path d="M133.59 26.84L133.51 26.99C132.76 28.44 131.34 29.43 129.72 29.61C129.71 29.61 129.7 29.61 129.69 29.61C125.77 30.03 121.96 30.12 118.02 30.12L118.08 16C121.82 16.05 122.03 16.13 124.19 16.28C124.2 16.28 124.21 16.28 124.22 16.28C125.84 16.4 127.26 17.04 128.01 17.97L128.09 18.06L129.01 18.15V12.77L128.09 12.86L128.01 12.95C127.26 13.88 125.84 14.52 124.22 14.64C124.21 14.64 124.2 14.64 124.19 14.64C122.03 14.79 121.82 14.87 118.08 14.92L118.02 0.800001C121.96 0.800001 125.78 0.900001 129.69 1.31C129.7 1.31 129.71 1.31 129.72 1.31C131.34 1.49 132.76 2.49 133.51 3.93L133.59 4.08L134.66 4.25L134.94 -0.0299988H112.94L113.37 2.42V15.44V28.31L112.94 30.94H134.94L134.66 26.64L133.59 26.81V26.84Z" fill="currentColor"/></svg></span><span class="no" id="mcNo">No. 000</span></div>
+      <p class="nm" id="mcName">Member</p>
+      <div class="r3"><span id="mcTier">VIP 100</span><span id="mcSince"></span></div>
+    </div>
+  </div>
+  <p class="msg err" id="homeMsg" hidden></p>
+
+  <div class="panels">
+    <form class="card" id="tableForm" novalidate>
+      <h2>Book a table</h2>
+      <p class="sub">Up to sixty days ahead. Banquettes one and two are held for members until 9pm.</p>
+      <div class="row c3">
+        <div class="field"><label for="t-date">Date</label><div class="ctl"><input id="t-date" name="date" type="date" required></div></div>
+        <div class="field"><label for="t-time">Time</label><div class="ctl"><select id="t-time" name="time"></select></div></div>
+        <div class="field"><label for="t-guests">Guests</label><div class="ctl"><select id="t-guests" name="guests"></select></div></div>
+      </div>
+      <div class="field"><label for="t-seat">Seating</label><div class="ctl"><select id="t-seat" name="seating">
+        <option>Any table</option><option>Banquette one or two</option><option>Omakase counter</option><option>The private room (once a year)</option>
+      </select></div></div>
+      <div class="field"><label for="t-note">Note for the house</label><div class="ctl"><textarea id="t-note" name="note" placeholder="Occasion, allergies, a favourite bottle"></textarea></div></div>
+      <button class="btn btn--jade" type="submit">Request this table</button>
+      <p class="msg" id="tMsg" hidden></p>
+    </form>
+
+    <form class="card" id="lateForm" novalidate>
+      <h2>Late Night list</h2>
+      <p class="sub">Your name on the door after 11pm, with up to three guests.</p>
+      <div class="row c2">
+        <div class="field"><label for="l-date">Night</label><div class="ctl"><input id="l-date" name="date" type="date" required></div></div>
+        <div class="field"><label for="l-guests">Guests</label><div class="ctl"><select id="l-guests" name="guests"><option value="0">Just me</option><option value="1">Plus one</option><option value="2">Plus two</option><option value="3" selected>Plus three</option></select></div></div>
+      </div>
+      <div class="field"><label for="l-names">Guest names</label><div class="ctl"><textarea id="l-names" name="names" placeholder="As they will give them at the door"></textarea></div></div>
+      <button class="btn btn--jade" type="submit">Put us on the list</button>
+      <p class="msg" id="lMsg" hidden></p>
+    </form>
+  </div>
+
+  <div class="band" id="nights">
+    <p class="label">Members&rsquo; nights</p><h2>Coming up</h2>
+    <ul class="events" id="events"></ul>
+    <p class="msg" id="eMsg" hidden></p>
+  </div>
+
+  <div class="band" id="collection">
+    <p class="label">Members only</p><h2>The Collection</h2>
+    <p class="small" style="max-width:620px">Shown by appointment in the private room. Ask for a viewing and the house sets a time with you.</p>
+    <ul class="pieces" id="pieces"></ul>
+    <p class="msg" id="cMsg" hidden></p>
+  </div>
+
+  <div class="band">
+    <p class="label">Your requests</p><h2>With the house</h2>
+    <ul class="reqs" id="reqs"></ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot wrap"><p>&copy; 2026 Jade Manila. VIP 100 is by invitation, for guests 21 and over.</p><a href="../#glance">Before you come</a></footer>
+
+<script>
+(function(){
+  var CFG = window.JADE_MEMBERS || {};
+  var PREVIEW = !CFG.url || !CFG.anonKey;
+  var SB_SRC = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
+  var TZ = 'Asia/Manila';
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- helpers ---------- */
+  function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function iso(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+  function addDays(n){ var d = new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()+n); return d; }
+  function parseDay(v){ var p = v.split('-'); return new Date(+p[0], +p[1]-1, +p[2], 12); }
+  function fmtDay(d){ return d.toLocaleDateString('en-PH', {weekday:'short', day:'numeric', month:'short', timeZone:TZ}); }
+  function fmtTime(d){ return d.toLocaleTimeString('en-PH', {hour:'numeric', minute:'2-digit', timeZone:TZ}); }
+  function say(el, text, err){ el.hidden = false; el.className = 'msg' + (err ? ' err' : ''); el.textContent = text; }
+  function busy(form, on){ var b = form.querySelector('button[type=submit]'); if (b) b.disabled = on; }
+  var SENT = PREVIEW ? 'Preview: not sent. On the live page this goes straight to the house.' : 'Sent to the house. You will have a reply by email.';
+  var OOPS = 'That did not go through. Try again in a moment, or write to reservations@jademanila.com.';
+  var TIERS = {founder:'Founder', member:'Member', under30:'Under 30'};
+
+  /* ---------- data: preview (sample, in memory) ---------- */
+  function at(days, dow, h){ var d = addDays(days); while (d.getDay() !== dow) d.setDate(d.getDate() + 1); d.setHours(h, 0, 0, 0); return d.toISOString(); }
+  var SAMPLE = {
+    member: {full_name:'Sample Member', member_no:17, tier:'founder', since:'2026-12-01', status:'active'},
+    events: [
+      {id:1, title:'Members’ night: the caviar table', starts_at:at(10,5,20), description:'Caviar service at the bar and champagne poured by the house. Members and one guest.'},
+      {id:2, title:'The watch salon', starts_at:at(24,4,19), description:'Rare and allocated watches, shown in the private room. By RSVP only.'},
+      {id:3, title:'Founders’ supper', starts_at:at(38,6,20), description:'Supper for the first hundred, at one long table.'}
+    ],
+    collection: [
+      {id:1, kind:'Watches · Numbered 1 to 100', title:'The Jade 100', line:'Gold case, jade stone dial, your member number engraved on the back. One per member.', image_url:'assets/img/vip/watch.webp'},
+      {id:2, kind:'Watches · Four evenings a year', title:'The watch salon', line:'Rare and allocated pieces from independent dealers, before they reach a window.', image_url:'assets/img/vip/salon.webp'},
+      {id:3, kind:'The cellar', title:'Rare bottles', line:'Allocated whisky, sake and champagne, kept behind the bar in your name.', image_url:'assets/img/vip/bottle.webp'},
+      {id:4, kind:'Jewellery', title:'Jade and gold', line:'Cufflinks and a vine pendant in gold and jade.', image_url:'assets/img/vip/jewel.webp'},
+      {id:5, kind:'Leather', title:'The travel roll', line:'Jade-green leather and gold stitching. Carries one watch, or three.', image_url:'assets/img/vip/leather.webp'}
+    ],
+    rsvps: [], requests: [], signedIn: false
+  };
+  function later(v){ return new Promise(function(r){ setTimeout(function(){ r(v); }, 250); }); }
+  var previewApi = {
+    init: function(){ return later(); },
+    user: function(){ return later(SAMPLE.signedIn ? {email:'member@example.com'} : null); },
+    sendLink: function(){ return later(); },
+    member: function(){ return later(SAMPLE.member); },
+    events: function(){ return later(SAMPLE.events); },
+    myRsvps: function(){ return later(SAMPLE.rsvps.slice()); },
+    rsvp: function(id, on){ SAMPLE.rsvps = SAMPLE.rsvps.filter(function(x){ return x !== id; }); if (on) SAMPLE.rsvps.push(id); return later(); },
+    collection: function(){ return later(SAMPLE.collection); },
+    request: function(kind, details){ SAMPLE.requests.unshift({kind:kind, details:details, status:'preview', created_at:new Date().toISOString()}); return later(); },
+    myRequests: function(){ return later(SAMPLE.requests.slice(0, 12)); },
+    invite: function(){ return later(); },
+    signOut: function(){ SAMPLE.signedIn = false; return later(); }
+  };
+
+  /* ---------- data: live (Supabase; row-level security does the gatekeeping) ---------- */
+  var sb;
+  function q(p){ return p.then(function(r){ if (r.error) throw r.error; return r.data; }); }
+  var liveApi = {
+    init: function(){ return new Promise(function(res, rej){
+      var s = document.createElement('script'); s.src = SB_SRC;
+      s.onload = function(){ sb = window.supabase.createClient(CFG.url, CFG.anonKey, {auth:{persistSession:true, detectSessionInUrl:true}}); res(); };
+      s.onerror = rej; document.head.appendChild(s); }); },
+    user: function(){ return sb.auth.getSession().then(function(r){ return r.data.session ? r.data.session.user : null; }); },
+    sendLink: function(email){ return q(sb.auth.signInWithOtp({email:email, options:{shouldCreateUser:false, emailRedirectTo:location.origin + location.pathname}})); },
+    member: function(){ return q(sb.from('members').select('full_name,member_no,tier,since,status').maybeSingle()); },
+    events: function(){ return q(sb.from('events').select('id,title,starts_at,description').gte('starts_at', new Date().toISOString()).order('starts_at')); },
+    myRsvps: function(){ return q(sb.from('rsvps').select('event_id')).then(function(rows){ return rows.map(function(r){ return r.event_id; }); }); },
+    rsvp: function(id, on){ return on ? q(sb.from('rsvps').insert({event_id:id})) : q(sb.from('rsvps').delete().eq('event_id', id)); },
+    collection: function(){ return q(sb.from('collection').select('id,kind,title,line,image_url').order('sort')); },
+    request: function(kind, details){ return q(sb.from('requests').insert({kind:kind, details:details})); },
+    myRequests: function(){ return q(sb.from('requests').select('kind,details,status,created_at').order('created_at', {ascending:false}).limit(12)); },
+    invite: function(row){ return q(sb.from('invitation_requests').insert(row)); },
+    signOut: function(){ return sb.auth.signOut(); }
+  };
+  var api = PREVIEW ? previewApi : liveApi;
+
+  /* ---------- views ---------- */
+  var signedIn = false;
+  function show(name){
+    ['signin','request','home'].forEach(function(v){ $('v-' + v).hidden = v !== name; });
+    $('signOut').hidden = !signedIn;
+    window.scrollTo(0, 0);
+  }
+  function route(){
+    var h = location.hash.replace('#', '');
+    if (h.indexOf('access_token') > -1){ if (signedIn) show('home'); return; }
+    if (h.indexOf('error') === 0){ if (!signedIn){ show('signin'); say($('siMsg'), 'That link has expired or was already used. Ask for a new one below.', true); } return; }
+    if (signedIn){ show('home'); if (h === 'collection' || h === 'nights') setTimeout(function(){ $(h).scrollIntoView(); }, 50); return; }
+    show(h === 'request' ? 'request' : 'signin');
+  }
+  window.addEventListener('hashchange', route);
+
+  /* ---------- sign in ---------- */
+  if (PREVIEW){ $('pv').hidden = false; $('sampleBtn').hidden = false; }
+  $('sampleBtn').addEventListener('click', function(){ SAMPLE.signedIn = true; enter(); });
+  $('signinForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var em = $('si-email'), msg = $('siMsg'), f = e.target;
+    if (!em.checkValidity()){ say(msg, 'Enter the email the house has on file.', true); em.focus(); return; }
+    busy(f, true);
+    api.sendLink(em.value.trim()).then(function(){
+      say(msg, PREVIEW ? 'Preview: no email is sent. Use the button below to see the sample member’s page.' : 'Check your inbox. The link signs you in on this device and works once.');
+    }).catch(function(err){
+      var t = String(err && err.message || '');
+      say(msg, /signup|not allowed|not found|otp/i.test(t) ? 'That email is not on the members’ list. If you were invited, write to reservations@jademanila.com.' : OOPS, true);
+    }).then(function(){ busy(f, false); });
+  });
+  $('signOut').addEventListener('click', function(){ api.signOut().then(function(){ signedIn = false; location.hash = ''; show('signin'); }); });
+
+  /* ---------- request an invitation (open to anyone) ---------- */
+  $('inviteForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = e.target, msg = $('ivMsg');
+    var bad = ['iv-name','iv-email'].filter(function(id){ return !$(id).checkValidity(); });
+    if (bad.length){ say(msg, 'Add your name and a valid email.', true); $(bad[0]).focus(); return; }
+    if (!$('iv-consent').checked){ say(msg, 'Tick the consent box so the house may keep your details.', true); return; }
+    busy(f, true);
+    api.invite({full_name:$('iv-name').value.trim(), email:$('iv-email').value.trim(), phone:$('iv-phone').value.trim() || null, proposer:$('iv-prop').value.trim() || null, about:$('iv-about').value.trim() || null, consent:true})
+      .then(function(){ say(msg, PREVIEW ? 'Preview: not sent. On the live page the house receives this request.' : 'Received. The house will be in touch.'); f.reset(); })
+      .catch(function(){ say(msg, OOPS, true); })
+      .then(function(){ busy(f, false); });
+  });
+
+  /* ---------- member home ---------- */
+  function fillSelect(sel, items, pick){ sel.innerHTML = ''; items.forEach(function(t){ var o = document.createElement('option'); o.textContent = t; if (t === pick) o.selected = true; sel.appendChild(o); }); }
+  var TIMES = ['6:00 PM','6:30 PM','7:00 PM','7:30 PM','8:00 PM','8:30 PM','9:00 PM','9:30 PM','10:00 PM','10:30 PM'];
+  fillSelect($('t-time'), TIMES, '8:00 PM');
+  fillSelect($('t-guests'), ['1 guest','2 guests','3 guests','4 guests','5 guests','6 guests'], '2 guests');
+  $('t-date').min = iso(addDays(0)); $('t-date').max = iso(addDays(60)); $('t-date').value = iso(addDays(1).getDay() === 1 ? addDays(2) : addDays(1));
+  $('l-date').min = iso(addDays(0)); $('l-date').max = iso(addDays(30)); $('l-date').value = iso(addDays(0).getDay() === 1 ? addDays(1) : addDays(0));
+
+  function dayOk(v, maxDays){
+    if (!v) return 'Pick a date.';
+    var d = parseDay(v), today = addDays(0), last = addDays(maxDays);
+    if (d < today || d > last) return 'Pick a date between today and ' + fmtDay(last) + '.';
+    if (d.getDay() === 1) return 'Jade is closed on Mondays.';
+    return '';
+  }
+  $('tableForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = e.target, msg = $('tMsg'), err = dayOk($('t-date').value, 60);
+    if (err){ say(msg, err, true); return; }
+    var time = $('t-time').value, seat = $('t-seat').value;
+    if (seat.indexOf('Banquette') === 0 && TIMES.indexOf(time) > TIMES.indexOf('9:00 PM')){ say(msg, 'The banquettes are held for members until 9pm. Pick 9:00 PM or earlier, or any table.', true); return; }
+    busy(f, true);
+    api.request('table', {date:$('t-date').value, time:time, guests:$('t-guests').value, seating:seat, note:$('t-note').value.trim()})
+      .then(function(){ say(msg, SENT); $('t-note').value = ''; loadRequests(); })
+      .catch(function(){ say(msg, OOPS, true); }).then(function(){ busy(f, false); });
+  });
+  $('lateForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = e.target, msg = $('lMsg'), err = dayOk($('l-date').value, 30);
+    if (err){ say(msg, err, true); return; }
+    busy(f, true);
+    api.request('late_night', {date:$('l-date').value, guests:+$('l-guests').value, names:$('l-names').value.trim()})
+      .then(function(){ say(msg, SENT); $('l-names').value = ''; loadRequests(); })
+      .catch(function(){ say(msg, OOPS, true); }).then(function(){ busy(f, false); });
+  });
+
+  function rsvpBtn(id, on){ return '<button type="button" class="btn btn--ghost btn--sm' + (on ? ' on' : '') + '" data-ev="' + id + '" aria-pressed="' + on + '">' + (on ? 'You are going' : 'RSVP') + '</button>'; }
+  function loadEvents(){
+    return Promise.all([api.events(), api.myRsvps()]).then(function(r){
+      var evs = r[0] || [], mine = r[1] || [];
+      $('events').innerHTML = evs.length ? evs.map(function(ev){
+        var d = new Date(ev.starts_at);
+        return '<li><time datetime="' + esc(ev.starts_at) + '">' + esc(fmtDay(d)) + '<br>' + esc(fmtTime(d)) + '</time><div><h3>' + esc(ev.title) + '</h3><p>' + esc(ev.description) + '</p></div>' + rsvpBtn(ev.id, mine.indexOf(ev.id) > -1) + '</li>';
+      }).join('') : '<li><p class="empty">Nothing on the calendar yet. The house writes when the next night is set.</p></li>';
+    });
+  }
+  $('events').addEventListener('click', function(e){
+    var b = e.target.closest('[data-ev]'); if (!b) return;
+    var id = +b.getAttribute('data-ev'), on = b.getAttribute('aria-pressed') !== 'true';
+    b.disabled = true;
+    api.rsvp(id, on).then(function(){ b.outerHTML = rsvpBtn(id, on); if (PREVIEW) say($('eMsg'), 'Preview: RSVP not sent.'); })
+      .catch(function(){ b.disabled = false; say($('eMsg'), OOPS, true); });
+  });
+
+  var asked = {};
+  function loadCollection(){
+    return api.collection().then(function(items){
+      $('pieces').innerHTML = (items || []).map(function(p){
+        var src = /^https?:/.test(p.image_url || '') ? p.image_url : '../' + (p.image_url || '');
+        return '<li class="piece">' + (p.image_url ? '<img src="' + esc(src) + '" width="640" height="640" alt="' + esc(p.title) + '" loading="lazy">' : '') +
+          '<div class="d"><p class="k">' + esc(p.kind) + '</p><h3>' + esc(p.title) + '</h3><p>' + esc(p.line) + '</p>' +
+          '<button type="button" class="btn btn--ghost btn--sm' + (asked[p.id] ? ' on' : '') + '" data-piece="' + esc(p.id) + '" data-title="' + esc(p.title) + '"' + (asked[p.id] ? ' disabled' : '') + '>' + (asked[p.id] ? 'Viewing requested' : 'Request a viewing') + '</button></div></li>';
+      }).join('');
+    });
+  }
+  $('pieces').addEventListener('click', function(e){
+    var b = e.target.closest('[data-piece]'); if (!b) return;
+    b.disabled = true;
+    api.request('viewing', {piece_id:b.getAttribute('data-piece'), piece:b.getAttribute('data-title')}).then(function(){
+      asked[b.getAttribute('data-piece')] = true; b.classList.add('on'); b.textContent = 'Viewing requested';
+      say($('cMsg'), PREVIEW ? 'Preview: not sent. On the live page the house sets a viewing time with you.' : 'The house will be in touch to set a time.');
+      loadRequests();
+    }).catch(function(){ b.disabled = false; say($('cMsg'), OOPS, true); });
+  });
+
+  var KINDS = {table:'Table', late_night:'Late Night', viewing:'Viewing'};
+  function reqLine(r){
+    var d = r.details || {};
+    if (r.kind === 'table') return fmtDay(parseDay(d.date)) + ', ' + d.time + ', ' + d.guests + (d.seating && d.seating !== 'Any table' ? ', ' + d.seating : '');
+    if (r.kind === 'late_night') return fmtDay(parseDay(d.date)) + ', after 11pm' + (d.guests ? ', plus ' + d.guests : '');
+    if (r.kind === 'viewing') return d.piece || 'The Collection';
+    return '';
+  }
+  function loadRequests(){
+    return api.myRequests().then(function(rows){
+      $('reqs').innerHTML = (rows && rows.length) ? rows.map(function(r){
+        return '<li><div><b>' + esc(KINDS[r.kind] || r.kind) + '</b> &middot; ' + esc(reqLine(r)) + '</div><span>' + esc(r.status === 'preview' ? 'Preview' : (r.status || 'Received')) + '</span></li>';
+      }).join('') : '<li><p class="empty">Nothing yet. Tables, Late Night and viewings you ask for show here with the house&rsquo;s answer.</p></li>';
+    });
+  }
+
+  function enter(){
+    signedIn = true;
+    return api.member().then(function(m){
+      if (!m || m.status !== 'active'){
+        show('home');
+        say($('homeMsg'), m ? 'Your membership is paused. Write to the house to bring it back.' : 'You are signed in, but the house has not finished setting up your membership. Write to reservations@jademanila.com.', true);
+        return;
+      }
+      $('mcName').textContent = m.full_name;
+      $('mcNo').textContent = 'No. ' + String(m.member_no || 0).padStart(3, '0');
+      $('mcTier').textContent = 'VIP 100 · ' + (TIERS[m.tier] || 'Member');
+      $('mcSince').textContent = m.since ? 'Since ' + parseDay(m.since).toLocaleDateString('en-PH', {month:'long', year:'numeric'}) : '';
+      $('greet').textContent = 'Good evening, ' + m.full_name.split(' ')[0] + '. Your table, your door and the Collection, in one place.';
+      route();
+      return Promise.all([loadEvents(), loadCollection(), loadRequests()]);
+    }).catch(function(){ show('home'); say($('homeMsg'), OOPS, true); });
+  }
+
+  api.init().then(function(){ return api.user(); }).then(function(u){
+    if (u) return enter();
+    route();
+    if (!PREVIEW) sb.auth.onAuthStateChange(function(ev, s){ if (ev === 'SIGNED_IN' && s && !signedIn) enter(); });
+  }).catch(function(){ route(); say($('siMsg'), 'Sign-in is not available right now. Try again shortly.', true); });
+})();
+</script>
+</body>
+</html>
