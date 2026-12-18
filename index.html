@@ -3,29 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jade Manila | Restaurant &amp; Caviar Bar in BGC with Todd English</title>
-<meta name="description" content="Jade Manila is a restaurant, caviar bar and cocktail bar in BGC, Taguig, with Todd English. Supper from 6pm, Late Night until 2am. Tables open 30 days ahead.">
+<title>Jade Manila | Caviar, Sushi &amp; Steak Restaurant in BGC with Todd English</title>
+<meta name="description" content="Jade Manila by Todd English: restaurant, caviar bar and late-night cocktail bar at RCBC Savings Bank Corporate Center, BGC, Taguig. Caviar, sushi and steak. Supper from 6pm, Late Night until 2am.">
 <link rel="canonical" href="https://jademanila.com/">
 <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jademanila.com/">
 <meta property="og:site_name" content="Jade Manila">
 <meta property="og:locale" content="en_PH">
-<meta property="og:title" content="Jade Manila | Restaurant &amp; Caviar Bar in BGC with Todd English">
+<meta property="og:title" content="Jade Manila | Caviar, Sushi &amp; Steak Restaurant in BGC with Todd English">
 <meta property="og:description" content="Restaurant, caviar bar and cocktail bar in BGC. For the rare nights.">
 <meta property="og:image" content="https://jademanila.com/assets/img/og-jade.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Todd English finishing a plate with caviar at Jade Manila">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Jade Manila | Restaurant &amp; Caviar Bar in BGC with Todd English">
+<meta name="twitter:title" content="Jade Manila | Caviar, Sushi &amp; Steak Restaurant in BGC with Todd English">
 <meta name="twitter:description" content="Restaurant, caviar bar and cocktail bar in BGC. For the rare nights.">
 <meta name="twitter:image" content="https://jademanila.com/assets/img/og-jade.jpg">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+<link rel="preload" as="image" href="assets/img/hero-todd.webp" fetchpriority="high">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all';this.onload=null">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Inter:wght@400;500;600&display=swap"></noscript>
 <script>
 /* Jade envelope intro: decides before first paint whether the intro shows, so the site never flashes first. */
 (function () {
@@ -491,11 +494,14 @@ html.jade-intro .reveal{opacity:0;transform:translateY(24px)}
   var v = document.createElement('video');
   v.muted = true; v.defaultMuted = true; v.playsInline = true;
   v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
-  v.preload = 'auto'; v.disablePictureInPicture = true; v.poster = poster.src;
+  v.preload = 'none'; v.disablePictureInPicture = true; v.poster = poster.src;
   v.setAttribute('aria-hidden', 'true');
   v.src = ASSETS + files[0];
   el.insertBefore(v, poster);
-  v.load();
+  /* Load the intro film only once the page itself has finished loading, so it never delays the first paint. */
+  var warm = function () { if (started || finished) return; v.preload = 'auto'; v.load(); };
+  var warmLater = function () { if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 3000 }); else setTimeout(warm, 1200); };
+  if (document.readyState === 'complete') warmLater(); else window.addEventListener('load', warmLater, { once: true });
 
   var started = false, ending = false, finished = false, stallTimer = null, watch = null, capTimer = null, startedAt = 0;
   var lastT = -1, lastMove = 0;
@@ -572,7 +578,7 @@ html.jade-intro .reveal{opacity:0;transform:translateY(24px)}
   <img class="hero-img" src="assets/img/hero-todd.webp" width="1440" height="900" alt="Todd English finishing a plate with caviar at Jade Manila" fetchpriority="high">
   <div class="veil a"></div><div class="veil b"></div><div class="veil c"></div>
   <div class="hero-copy">
-    <h1 id="h1" class="reveal">Restaurant, caviar bar and cocktail bar in BGC, Manila</h1>
+    <h1 id="h1" class="reveal">Jade Manila &middot; Restaurant, caviar bar and cocktail bar in BGC, Taguig</h1>
     <div class="hero-display reveal" style="transition-delay:.12s" role="img" aria-label="For the rare nights."><svg aria-hidden="true" focusable="false" width="614" height="243" viewBox="0 0 614 243" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 105V106.5H1.78814e-07V105H6V3H1.78814e-07V1.5H43.5V22.5H42C42 11.7 37.65 3 32.25 3H18V53.25H27C30.3 53.25 33 47.85 33 41.25H34.5V66.75H33C33 60.15 30.3 54.75 27 54.75H18V105H24ZM89.8266 84V24C89.8266 11.55 85.3266 1.5 77.8266 1.5C70.3266 1.5 65.8266 11.55 65.8266 24V84C65.8266 96.45 70.3266 106.5 77.8266 106.5C85.3266 106.5 89.8266 96.45 89.8266 84ZM53.8266 84V24C53.8266 10.8 63.8766 -1.90735e-06 77.8266 -1.90735e-06C91.7766 -1.90735e-06 101.827 10.8 101.827 24V84C101.827 97.2 91.7766 108 77.8266 108C63.8766 108 53.8266 97.2 53.8266 84ZM137.672 55.5H131.672V105H137.672V106.5H113.672V105H119.672V3H113.672V1.5H137.672C153.872 1.5 164.672 12.3 164.672 25.5V31.5C164.672 42.6 156.872 52.05 144.872 54.75C156.872 57.45 164.672 66.9 164.672 78V98.25C164.672 101.1 166.022 103.35 167.672 103.35C169.322 103.35 170.672 101.1 170.672 98.25H172.172C172.172 103.65 167.822 108 162.422 108C157.022 108 152.672 103.65 152.672 98.25V78C152.672 65.55 145.922 55.5 137.672 55.5ZM137.672 3H131.672V54H137.672C145.922 54 152.672 43.95 152.672 31.5V25.5C152.672 13.05 145.922 3 137.672 3ZM198.291 1.5H252.291V22.5H250.791C250.791 11.7 246.441 3 241.041 3H231.291V105H237.291V106.5H213.291V105H219.291V3H209.541C204.141 3 199.791 11.7 199.791 22.5H198.291V1.5ZM292.131 1.5H316.131V3H310.131V105H316.131V106.5H292.131V105H298.131V54.75H277.131V105H283.131V106.5H259.131V105H265.131V3H259.131V1.5H283.131V3H277.131V53.25H298.131V3H292.131V1.5ZM368.695 1.5V22.5H367.195C367.195 11.7 362.845 3 357.445 3H343.195V53.25H352.195C355.495 53.25 358.195 47.85 358.195 41.25H359.695V66.75H358.195C358.195 60.15 355.495 54.75 352.195 54.75H343.195V105H357.445C362.845 105 367.195 96.3 367.195 85.5H368.695V106.5H325.195V105H331.195V3H325.195V1.5H368.695ZM24 190.5H18V240H24V241.5H1.78814e-07V240H6V138H1.78814e-07V136.5H24C40.2 136.5 51 147.3 51 160.5V166.5C51 177.6 43.2 187.05 31.2 189.75C43.2 192.45 51 201.9 51 213V233.25C51 236.1 52.35 238.35 54 238.35C55.65 238.35 57 236.1 57 233.25H58.5C58.5 238.65 54.15 243 48.75 243C43.35 243 39 238.65 39 233.25V213C39 200.55 32.25 190.5 24 190.5ZM24 138H18V189H24C32.25 189 39 178.95 39 166.5V160.5C39 148.05 32.25 138 24 138ZM58.6137 241.5V240C63.4137 240 66.2637 237.75 67.0137 234.3L88.0137 135H90.4137L113.514 240H119.514V241.5H95.2137V240H101.214L94.9137 210.75H73.4637L67.3137 240H73.0137V241.5H58.6137ZM83.9637 161.55L73.7637 209.25H94.6137L83.9637 161.55ZM148.072 190.5H142.072V240H148.072V241.5H124.072V240H130.072V138H124.072V136.5H148.072C164.272 136.5 175.072 147.3 175.072 160.5V166.5C175.072 177.6 167.272 187.05 155.272 189.75C167.272 192.45 175.072 201.9 175.072 213V233.25C175.072 236.1 176.422 238.35 178.072 238.35C179.722 238.35 181.072 236.1 181.072 233.25H182.572C182.572 238.65 178.222 243 172.822 243C167.422 243 163.072 238.65 163.072 233.25V213C163.072 200.55 156.322 190.5 148.072 190.5ZM148.072 138H142.072V189H148.072C156.322 189 163.072 178.95 163.072 166.5V160.5C163.072 148.05 156.322 138 148.072 138ZM231.586 136.5V157.5H230.086C230.086 146.7 225.736 138 220.336 138H206.086V188.25H215.086C218.386 188.25 221.086 182.85 221.086 176.25H222.586V201.75H221.086C221.086 195.15 218.386 189.75 215.086 189.75H206.086V240H220.336C225.736 240 230.086 231.3 230.086 220.5H231.586V241.5H188.086V240H194.086V138H188.086V136.5H231.586ZM266.145 136.5H282.195L310.095 211.2V138H304.095V136.5H318.345V138C313.545 138 311.595 139.95 311.595 142.5V241.5H309.195L274.395 148.05V240H280.395V241.5H266.145V240C270.945 240 272.895 238.05 272.895 235.5V142.5C272.895 139.95 270.945 138 266.145 138V136.5ZM325.928 136.5H349.928V138H343.928V240H349.928V241.5H325.928V240H331.928V138H325.928V136.5ZM406.737 190.65V233.7C396.087 233.7 392.937 243 384.237 243C371.787 243 361.737 232.2 361.737 219V159C361.737 145.8 371.787 135 384.237 135C390.537 135 395.037 137.55 398.337 141.9C400.437 141.9 402.237 140.1 402.237 136.5H403.737V159H402.237C402.237 146.1 394.587 136.5 385.737 136.5C378.237 136.5 373.737 146.55 373.737 159V219C373.737 231.45 378.387 241.5 384.237 241.5C390.087 241.5 394.737 231.45 394.737 219V190.65H388.737V189.15H412.737V190.65H406.737ZM452.238 136.5H476.238V138H470.238V240H476.238V241.5H452.238V240H458.238V189.75H437.238V240H443.238V241.5H419.238V240H425.238V138H419.238V136.5H443.238V138H437.238V188.25H458.238V138H452.238V136.5ZM483.203 136.5H537.203V157.5H535.703C535.703 146.7 531.353 138 525.953 138H516.203V240H522.203V241.5H498.203V240H504.203V138H494.453C489.053 138 484.703 146.7 484.703 157.5H483.203V136.5ZM544.943 241.5V217.5H546.443C546.443 230.55 555.143 241.05 565.043 241.05C573.143 241.05 578.843 232.65 578.843 222C578.843 194.25 544.943 192 544.943 160.5C544.943 146.4 552.443 135 565.793 135C572.693 135 577.643 137.7 581.093 141.9C583.343 141.9 585.143 140.1 585.143 136.5H586.643V159H585.143C585.143 146.85 577.193 136.95 568.043 136.95C559.943 136.95 555.743 143.85 555.743 154.5C555.743 182.55 589.643 184.8 589.643 216C589.643 230.85 581.393 243 567.293 243C559.193 243 553.343 239.55 549.593 234C547.943 234.6 546.443 236.7 546.443 241.5H544.943ZM598.842 235.5C598.842 231.3 602.142 228 606.342 228C610.542 228 613.842 231.3 613.842 235.5C613.842 239.7 610.542 243 606.342 243C602.142 243 598.842 239.7 598.842 235.5Z" fill="currentColor"/></svg></div>
     <p class="hero-sub reveal" style="transition-delay:.24s">Todd English in the kitchen. The night, long after.</p>
     <div class="hero-act reveal" style="transition-delay:.36s">
@@ -596,7 +602,7 @@ html.jade-intro .reveal{opacity:0;transform:translateY(24px)}
       <div><a class="btn btn--taupe" href="#glance">Read our story <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.3326 11.3328V4.66721H4.66699M11.3326 4.66721L4.66699 11.3328" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></div>
     </div>
   </div>
-  <img class="oyster" src="assets/img/cocktail-oyster.webp" width="245" height="319" alt="" loading="lazy">
+  <img class="oyster" src="assets/img/cocktail-oyster.webp" width="245" height="319" alt="A Jade cocktail served with an oyster" loading="lazy">
 </section>
 
 <!-- ============ RESERVATIONS ============ -->
@@ -775,7 +781,7 @@ html.jade-intro .reveal{opacity:0;transform:translateY(24px)}
     <p class="addr">G/F, RCBC Savings Bank Corporate Center,<br>26th &amp; 25th Street, BGC, Taguig</p>
     <p class="visit-contact"><span class="vc-label">Call or WhatsApp</span><a class="vc-tel" href="tel:+639171261456">+63 917 126 1456</a><a class="vc-wa" href="https://wa.me/639171261456" target="_blank" rel="noopener">WhatsApp</a></p>
     <div class="visit-act">
-      <a class="btn btn--taupe" href="https://www.google.com/maps/search/?api=1&amp;query=G2XW%2BCX%20Taguig%2C%20Metro%20Manila" target="_blank" rel="noopener">Get directions <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.3326 11.3328V4.66721H4.66699M11.3326 4.66721L4.66699 11.3328" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+      <a class="btn btn--taupe" href="https://maps.app.goo.gl/qSDnjQfhLfRcsg2aA" target="_blank" rel="noopener">Get directions <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.3326 11.3328V4.66721H4.66699M11.3326 4.66721L4.66699 11.3328" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
     </div>
   </div>
 </section>
@@ -784,7 +790,7 @@ html.jade-intro .reveal{opacity:0;transform:translateY(24px)}
 <section class="glance wrap" id="glance">
   <div>
     <h2 class="label">Jade at a glance</h2>
-    <p class="lead">Jade Manila is a restaurant, caviar bar and cocktail bar in Bonifacio Global City (BGC), Taguig, Metro Manila, with Todd English as Culinary Partner.</p>
+    <p class="lead">Jade Manila is a restaurant, caviar bar and cocktail bar in Bonifacio Global City (BGC), Taguig, Metro Manila, with Todd English as Culinary Partner. The kitchen pairs bold Mediterranean technique with Philippine produce, and the <a href="#menu">Jade menu</a> runs from the Jade Caviar Service and the Sushi Stage to The Steak Estate. Supper starts at 6pm, Tuesday to Sunday; from 11pm the room turns to <a href="#late-night">Late Night</a> cocktails and music until 2am.</p>
     <dl class="facts">
       <div><dt>What</dt><dd>Restaurant, caviar bar and cocktail bar</dd></div>
       <div><dt>Kitchen</dt><dd>Todd English, Culinary Partner</dd></div>
@@ -806,6 +812,10 @@ html.jade-intro .reveal{opacity:0;transform:translateY(24px)}
       <details><summary><h3>What is VIP 100?</h3></summary><p>Jade&rsquo;s private membership: one hundred members, by invitation. Members book 60 days ahead, have two banquettes held until 9pm, bring up to three guests to Late Night and see the Collection first. <a href="#vip-100">More on VIP 100</a>.</p></details>
       <details><summary><h3>Is there private dining?</h3></summary><p>Yes, for parties of 7 or more. Write to reservations@jademanila.com.</p></details>
       <details><summary><h3>Where is the entrance?</h3></summary><p>G/F, RCBC Savings Bank Corporate Center, 26th and 25th Street, BGC.</p></details>
+      <details><summary><h3>Where is Jade Manila located?</h3></summary><p>Jade Manila is on the G/F of RCBC Savings Bank Corporate Center, 26th and 25th Street, Bonifacio Global City (BGC), Taguig, Metro Manila. <a href="https://maps.app.goo.gl/qSDnjQfhLfRcsg2aA" target="_blank" rel="noopener">Open Jade Manila in Google Maps</a>.</p></details>
+      <details><summary><h3>How do I book a table?</h3></summary><p><a href="#reserve">Request a table</a> on this site, or call or WhatsApp <a href="https://wa.me/639171261456" target="_blank" rel="noopener">+63 917 126 1456</a>. You can also write to reservations@jademanila.com. Every request is confirmed by a person.</p></details>
+      <details><summary><h3>What kind of food does Jade Manila serve?</h3></summary><p>Todd English, Culinary Partner, brings bold Mediterranean technique, Philippine produce and global flavours. The menu includes the Jade Caviar Service, the Sushi Stage, handmade pasta and udon, charcoal grill signatures and The Steak Estate. <a href="#menu">See the menu</a>.</p></details>
+      <details><summary><h3>What are Jade Manila&rsquo;s opening hours?</h3></summary><p>Tuesday to Sunday, 6pm to 2am. Closed Monday. Supper from 6pm; Late Night from 11pm until 2am.</p></details>
     </div>
   </div>
 </section>
@@ -817,7 +827,7 @@ html.jade-intro .reveal{opacity:0;transform:translateY(24px)}
     <a class="brand" href="#top" aria-label="Jade Manila, back to top"><svg aria-hidden="true" focusable="false" width="135" height="51" viewBox="0 0 135 51" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M39.0898 42.77L36.8098 47.58L34.5198 42.77H32.5298V50.64H34.1398V45.33L36.2298 49.84H37.3898L39.4798 45.33V50.64H41.0798V42.77H39.0998H39.0898Z" fill="currentColor"/><path d="M52.1099 42.77H50.2799L46.8599 50.64H48.6899L49.3099 49.11H52.9499L53.5699 50.64H55.4699L52.1099 42.77ZM49.8999 47.69L51.1499 44.63L52.3899 47.69H49.8999Z" fill="currentColor"/><path d="M66.6797 42.77V47.83L62.8597 42.77H61.2397V50.64H62.9397V45.59L66.7497 50.64H68.3697V42.77H66.6797Z" fill="currentColor"/><path d="M75.0498 42.77V50.64H76.8198V42.77H75.0498Z" fill="currentColor"/><path d="M85.29 49.09V42.77H83.52V50.64H88.67V49.09H85.3H85.29Z" fill="currentColor"/><path d="M99.0596 42.77H97.2296L93.8096 50.64H95.6396L96.2596 49.11H99.8996L100.52 50.64H102.42L99.0596 42.77ZM96.8496 47.69L98.0996 44.63L99.3396 47.69H96.8596H96.8496Z" fill="currentColor"/><path d="M99.3001 9.66C98.1501 6.35 95.8401 3.86 92.7601 2.27C89.9101 0.79 86.8301 0.04 83.5701 0.03L73.3701 0L73.8501 2.45V28.34L73.3501 30.97L84.0701 30.95C89.8101 30.95 95.5301 28.4 98.2801 23.32C100.55 19.12 100.86 14.15 99.3001 9.66ZM94.1301 23.23C92.3701 27.7 88.3901 30.12 83.7401 30.11H78.5601L78.3301 26.19V4.11L78.4301 0.84L83.9201 0.88C86.7301 0.9 89.4301 1.98 91.4801 3.9C93.0401 5.36 94.0601 7.21 94.6701 9.27C96.0201 13.85 95.9001 18.74 94.1401 23.23H94.1301Z" fill="currentColor"/><path d="M60.6803 30.97L47.3003 0H46.2903L34.9103 26.75C34.2503 28.3 33.5203 29.54 32.5303 30.97H36.5703C35.6503 30.24 35.4103 29.43 35.6303 28.38L37.1503 24.15L39.0603 19.66H50.9703L51.8203 21.68L54.3703 28.29C54.7003 29.14 55.2303 30.19 54.8603 30.97H60.6803ZM39.6903 18.16L45.0303 5.58L50.3303 18.16H39.6803H39.6903Z" fill="currentColor"/><path d="M14.8202 -9.76585e-06L15.3002 2.44999V21.33C15.3002 24.61 15.0202 28.76 12.1002 29.88C9.08023 31.04 4.77023 30.22 4.06023 27.03L3.54023 24.7C3.32023 23.73 2.67023 22.82 1.54023 22.76L-0.00976562 22.68L0.670234 26.06C1.70023 31.14 8.56023 32.05 13.3302 30.8C13.8902 30.65 14.4002 30.47 14.8702 30.24C18.5002 28.52 19.7102 24.64 19.7102 20.41L19.7402 3.57999C19.7402 2.37999 19.8302 -0.0100098 19.8302 -0.0100098H14.8002L14.8202 -9.76585e-06Z" fill="currentColor"/><path d="M133.59 26.84L133.51 26.99C132.76 28.44 131.34 29.43 129.72 29.61C129.71 29.61 129.7 29.61 129.69 29.61C125.77 30.03 121.96 30.12 118.02 30.12L118.08 16C121.82 16.05 122.03 16.13 124.19 16.28C124.2 16.28 124.21 16.28 124.22 16.28C125.84 16.4 127.26 17.04 128.01 17.97L128.09 18.06L129.01 18.15V12.77L128.09 12.86L128.01 12.95C127.26 13.88 125.84 14.52 124.22 14.64C124.21 14.64 124.2 14.64 124.19 14.64C122.03 14.79 121.82 14.87 118.08 14.92L118.02 0.800001C121.96 0.800001 125.78 0.900001 129.69 1.31C129.7 1.31 129.71 1.31 129.72 1.31C131.34 1.49 132.76 2.49 133.51 3.93L133.59 4.08L134.66 4.25L134.94 -0.0299988H112.94L113.37 2.42V15.44V28.31L112.94 30.94H134.94L134.66 26.64L133.59 26.81V26.84Z" fill="currentColor"/></svg></a>
     <div class="foot-links">
       <div><h2>Explore</h2><a href="#story">Our story</a><a href="#dining">Dining</a><a href="#late-night">Late Night</a><a href="#reserve">Reservations</a><a href="#vip-100">VIP 100</a><a href="members/">Member sign in</a></div>
-      <div><h2>Visit</h2><p>G/F, RCBC Savings Bank Corporate Center,<br>26th &amp; 25th Street, BGC</p><p style="user-select:all">reservations@jademanila.com</p><a href="tel:+639171261456">+63 917 126 1456</a><a href="https://wa.me/639171261456" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/seeyouatjade/" target="_blank" rel="noopener">Instagram</a></div>
+      <div><h2>Visit</h2><p>G/F, RCBC Savings Bank Corporate Center,<br>26th &amp; 25th Street, BGC</p><p style="user-select:all">reservations@jademanila.com</p><a href="tel:+639171261456">+63 917 126 1456</a><a href="https://wa.me/639171261456" target="_blank" rel="noopener">WhatsApp</a><a href="https://maps.app.goo.gl/qSDnjQfhLfRcsg2aA" target="_blank" rel="noopener">Google Maps</a><a href="https://www.instagram.com/seeyouatjade/" target="_blank" rel="noopener">Instagram</a></div>
     </div>
   </div>
   <hr>
@@ -829,11 +839,14 @@ html.jade-intro .reveal{opacity:0;transform:translateY(24px)}
 "@context": "https://schema.org",
 "@graph": [
 {
-"@type": "Restaurant",
+"@type": [
+"Restaurant",
+"BarOrPub"
+],
 "@id": "https://jademanila.com/#restaurant",
 "url": "https://jademanila.com/",
 "name": "Jade Manila",
-"description": "Jade Manila is a restaurant, caviar bar and cocktail bar in Bonifacio Global City (BGC), Taguig, Metro Manila, with Todd English as Culinary Partner.",
+"description": "Jade Manila is a restaurant, caviar bar and cocktail bar in Bonifacio Global City (BGC), Taguig, Metro Manila, with Todd English as Culinary Partner. The menu includes the Jade Caviar Service, the Sushi Stage and The Steak Estate; from 11pm the room turns to Late Night cocktails and music.",
 "image": [
 "https://jademanila.com/assets/img/og-jade.jpg",
 "https://jademanila.com/assets/img/room-2.webp",
@@ -841,6 +854,7 @@ html.jade-intro .reveal{opacity:0;transform:translateY(24px)}
 ],
 "logo": "https://jademanila.com/apple-touch-icon.png",
 "sameAs": [
+"https://maps.app.goo.gl/qSDnjQfhLfRcsg2aA",
 "https://www.instagram.com/seeyouatjade/",
 "https://www.facebook.com/profile.php?id=61596955265626",
 "https://wa.me/639171261456"
@@ -855,14 +869,18 @@ html.jade-intro .reveal{opacity:0;transform:translateY(24px)}
 },
 "servesCuisine": [
 "Mediterranean",
-"Global"
+"Global",
+"Caviar",
+"Sushi",
+"Steakhouse",
+"Fine Dining"
 ],
 "acceptsReservations": true,
 "email": "reservations@jademanila.com",
 "address": {
 "@type": "PostalAddress",
-"streetAddress": "G/F, RCBC Savings Bank Corporate Center, 26th and 25th Street",
-"addressLocality": "Bonifacio Global City, Taguig",
+"streetAddress": "G/F, RCBC Savings Bank Corporate Center, 26th & 25th Street, Bonifacio Global City (BGC)",
+"addressLocality": "Taguig",
 "addressRegion": "Metro Manila",
 "postalCode": "1634",
 "addressCountry": "PH"
@@ -872,7 +890,7 @@ html.jade-intro .reveal{opacity:0;transform:translateY(24px)}
 "latitude": 14.54856,
 "longitude": 121.04744
 },
-"hasMap": "https://www.google.com/maps/search/?api=1&query=G2XW%2BCX%20Taguig%2C%20Metro%20Manila",
+"hasMap": "https://maps.app.goo.gl/qSDnjQfhLfRcsg2aA",
 "openingHoursSpecification": [
 {
 "@type": "OpeningHoursSpecification",
@@ -1248,7 +1266,33 @@ html.jade-intro .reveal{opacity:0;transform:translateY(24px)}
 "@type": "FoodEstablishmentReservation",
 "name": "Reserve a table"
 }
+},
+"alternateName": [
+"Jade Manila by Todd English",
+"Jade Manila BGC"
+],
+"areaServed": [
+{
+"@type": "Place",
+"name": "Bonifacio Global City"
+},
+{
+"@type": "Place",
+"name": "BGC"
+},
+{
+"@type": "Place",
+"name": "Taguig"
+},
+{
+"@type": "Place",
+"name": "Makati"
+},
+{
+"@type": "Place",
+"name": "Metro Manila"
 }
+]
 },
 {
 "@type": "Person",
@@ -1322,6 +1366,38 @@ html.jade-intro .reveal{opacity:0;transform:translateY(24px)}
 "@type": "Answer",
 "text": "G/F, RCBC Savings Bank Corporate Center, 26th and 25th Street, BGC."
 }
+},
+{
+"@type": "Question",
+"name": "Where is Jade Manila located?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Jade Manila is on the G/F of RCBC Savings Bank Corporate Center, 26th and 25th Street, Bonifacio Global City (BGC), Taguig, Metro Manila."
+}
+},
+{
+"@type": "Question",
+"name": "How do I book a table?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Request a table on this site at https://jademanila.com/#reserve, or call or WhatsApp +63 917 126 1456. You can also write to reservations@jademanila.com. Every request is confirmed by a person."
+}
+},
+{
+"@type": "Question",
+"name": "What kind of food does Jade Manila serve?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Todd English, Culinary Partner, brings bold Mediterranean technique, Philippine produce and global flavours. The menu includes the Jade Caviar Service, the Sushi Stage, handmade pasta and udon, charcoal grill signatures and The Steak Estate."
+}
+},
+{
+"@type": "Question",
+"name": "What are Jade Manila’s opening hours?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Tuesday to Sunday, 6pm to 2am. Closed Monday. Supper from 6pm; Late Night from 11pm until 2am."
+}
 }
 ]
 },
@@ -1330,11 +1406,26 @@ html.jade-intro .reveal{opacity:0;transform:translateY(24px)}
 "@id": "https://jademanila.com/#website",
 "url": "https://jademanila.com/",
 "name": "Jade Manila",
-"alternateName": "Jade",
+"alternateName": [
+"Jade Manila BGC",
+"Jade Manila by Todd English"
+],
 "inLanguage": "en",
 "publisher": {
 "@id": "https://jademanila.com/#restaurant"
 }
+},
+{
+"@type": "BreadcrumbList",
+"@id": "https://jademanila.com/#breadcrumb",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Jade Manila",
+"item": "https://jademanila.com/"
+}
+]
 }
 ]
 }
