@@ -17,11 +17,13 @@
 - Dress code: elegant evening
 - Private dining: parties of 7 or more, on request; write to reservations@jademanila.com
 - Membership: VIP 100, by invitation
+- Request Access: https://jade-guest-crm.apps.grok.bot
+- Membership Status Check: https://jade-guest-crm.apps.grok.bot/membership
 - Kitchen: Todd English, Culinary Partner
 
 ## Menu
 
-Supper menu: plates for sharing, slowly. Full menu: https://jademanila.com/#menu
+Supper menu: plates for sharing, slowly. Full menu: https://jademanila.com/menu/
 Menu PDF: https://jademanila.com/assets/menu/Jade_Manila_Menu_2026-11-30.pdf
 
 ### Jade Caviar Service
@@ -93,11 +95,11 @@ Late Night: at 11, the room turns. Music, rare pours, the night set. Until 2am. 
 
 ## The chef
 
-Todd English is Culinary Partner at Jade Manila. His kitchen brings bold Mediterranean technique, Philippine produce and a Philippine team. It serves plates to share at supper, and keeps pace with the bar after dark.
+Todd English is Culinary Partner at Jade Manila. His kitchen brings bold Mediterranean technique, Philippine produce and a Philippine team. It serves plates to share at supper, and keeps pace with the bar after dark. More: https://jademanila.com/todd-english/
 
 ## VIP 100
 
-VIP 100 is a private membership of one hundred members, by invitation. A member puts your name forward, or you ask the house to consider you; either way, the house decides. Members book 60 days ahead, have banquettes one and two held until 9pm, bring up to three guests to Late Night after 11pm, and see the Collection first.
+VIP 100 is a private membership of one hundred members, by invitation. A member puts your name forward, or you ask the house to consider you; either way, the house decides. Members book 60 days ahead, have banquettes one and two held until 9pm, bring up to three guests to Late Night after 11pm, and see the Collection first. Request Access: https://jade-guest-crm.apps.grok.bot. Membership Status Check: https://jade-guest-crm.apps.grok.bot/membership.
 
 ## Frequently asked questions
 
@@ -108,16 +110,16 @@ For supper, yes. Tables release at noon, 30 days ahead. The bar keeps a handful 
 Elegant evening.
 
 ### What is Late Night?
-From 11pm the room turns from supper to cocktails and music, until 2am.
+From 11pm the room turns from supper to cocktails and music, until 2am. https://jademanila.com/late-night/
 
 ### Who is behind Jade?
-Jade Manila is independent, founded by Philippine partners, with Todd English as Culinary Partner.
+Jade Manila is independent, founded by Philippine partners, with Todd English as Culinary Partner. https://jademanila.com/todd-english/
 
 ### What is VIP 100?
 Jade’s private membership: one hundred members, by invitation. Members book 60 days ahead, have two banquettes held until 9pm, bring up to three guests to Late Night and see the Collection first.
 
 ### Is there private dining?
-Yes, for parties of 7 or more. Write to reservations@jademanila.com.
+Yes, for parties of 7 or more. Write to reservations@jademanila.com. https://jademanila.com/private-dining/
 
 ### Where is the entrance?
 G/F, RCBC Savings Bank Corporate Center, 26th and 25th Street, BGC.
@@ -126,9 +128,14 @@ G/F, RCBC Savings Bank Corporate Center, 26th and 25th Street, BGC.
 
 - Homepage: https://jademanila.com/
 - Reserve: https://jademanila.com/#reserve
-- Menu: https://jademanila.com/#menu
+- Menu: https://jademanila.com/menu/
+- Late Night: https://jademanila.com/late-night/
+- Private dining: https://jademanila.com/private-dining/
+- Todd English: https://jademanila.com/todd-english/
 - Menu PDF: https://jademanila.com/assets/menu/Jade_Manila_Menu_2026-11-30.pdf
 - Visit: https://jademanila.com/#visit
 - VIP 100: https://jademanila.com/#vip-100
+- Request Access: https://jade-guest-crm.apps.grok.bot
+- Membership Status Check: https://jade-guest-crm.apps.grok.bot/membership
 - Instagram: https://www.instagram.com/seeyouatjade/
 - Map: https://maps.app.goo.gl/qSDnjQfhLfRcsg2aA
