@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@500;600&display=swap">
 <style>
 :root{--noir:#08100d;--ivory:#f7f3ea;--bone:#d7ccba;--gold:#dec293;color-scheme:dark}
-*{box-sizing:border-box}html,body{margin:0}
+*{box-sizing:border-box}html,body{margin:0}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{background:var(--noir);color:var(--ivory);font:500 15px/1.6 Montserrat,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 main{min-height:100vh;min-height:100svh;display:flex;justify-content:center;padding:clamp(20px,4vh,48px) 16px 0;background:radial-gradient(ellipse 60% 50% at 50% 38%,rgba(18,72,48,.6),transparent 74%)}
@@ -29,8 +29,24 @@ h1{margin:14px 0 0;font:400 clamp(38px,9.4vw,56px)/1.08 Marcellus,Georgia,serif;
 .act{margin:clamp(22px,4vh,36px) 0 0;padding-top:clamp(22px,4vh,36px);border-top:1px solid rgba(222,194,147,.3);width:100%;max-width:320px}
 .act b{display:block;font:400 clamp(23px,6.4vw,28px)/1.2 Marcellus,Georgia,serif}
 .act p{margin:8px 0 0;color:var(--bone)}
-.go{display:block;width:100%;max-width:320px;margin:clamp(24px,4vh,36px) 0 0;padding:19px 16px;border-radius:3px;background:var(--gold);color:var(--noir);font-weight:600;text-decoration:none;transition:background .2s}
+.go{display:block;text-align:center;width:100%;max-width:320px;margin:clamp(24px,4vh,36px) 0 0;padding:19px 16px;border-radius:3px;background:var(--gold);color:var(--noir);font-weight:600;text-decoration:none;transition:background .2s}
 .go:hover{background:var(--ivory)}
+.go.alt{margin-top:12px;background:none;border:1px solid rgba(222,194,147,.6);color:var(--gold)}.go.alt:hover{background:rgba(222,194,147,.12)}
+.home{margin:22px 0 0;color:var(--gold);font-weight:600}
+/* New Year's Eve menu card */
+#menu{padding:clamp(40px,7vh,72px) 16px;display:flex;flex-direction:column;align-items:center;scroll-margin-top:0}
+.card{width:100%;max-width:760px;padding:8px;background:#fffdf3;color:#23352d;border:1px solid #0a4532;box-shadow:inset 0 0 0 5px #fffdf3,inset 0 0 0 6px #b98d45}
+.card>div{padding:clamp(36px,6vw,56px) clamp(18px,5vw,56px);text-align:center}
+.card h2{margin:0;font:400 clamp(32px,7vw,44px)/1.1 Marcellus,Georgia,serif;color:#0a4532}
+.card .d{margin:10px 0 0;color:#875a17;font-weight:600}
+.card h3{display:flex;align-items:center;justify-content:center;gap:16px;margin:40px 0 22px;font:400 22px/1.2 Marcellus,Georgia,serif;color:#875a17}
+.card h3:before,.card h3:after{content:"";flex:0 1 72px;height:1px;background:#c9a468}
+.card ul{list-style:none;margin:0;padding:0;display:grid;gap:22px 32px}
+.card h4{margin:0;font:400 20px/1.25 Marcellus,Georgia,serif;color:#0a4532;text-wrap:balance}
+.card h4 span{font:600 15px/1 Montserrat,"Segoe UI",Arial,sans-serif;color:#875a17;white-space:nowrap;margin-left:6px}
+.card li p{margin:4px auto 0;max-width:62ch;font-size:14px;line-height:1.55;text-wrap:balance}
+.card .n{margin:-12px 0 22px;font-size:14px}.card .n b{color:#875a17;font-weight:600;font-size:15px}.card .al{margin:40px 0 0;font-size:13px}
+@media(min-width:640px){.card .two{grid-template-columns:1fr 1fr}.card .three{grid-template-columns:repeat(3,1fr);gap:22px}}
 .wa{margin:20px 0 0;color:var(--bone);font-size:14px}.wa a{color:var(--gold)}
 /* envelope */
 #env{position:fixed;inset:0;z-index:9;background:var(--noir);transition:opacity .9s}
@@ -54,8 +70,18 @@ h1{margin:14px 0 0;font:400 clamp(38px,9.4vw,56px)/1.08 Marcellus,Georgia,serif;
   <p class="hi">Happy New Year from all of us at&nbsp;Jade.</p>
   <div class="act"><b>Sofstas, from New York</b><p>Thursday, 31 December<br>6pm till late, BGC. 21+</p></div>
   <a class="go" href="https://www.sevenrooms.com/explore/jademanila/reservations/create/search?tracking=website&amp;date=2026-12-31&amp;party_size=4">Book New Year&rsquo;s Eve</a>
+  <a class="go alt" href="#menu">See the menu</a>
+  <a class="home" href="/home/">Go to the homepage</a>
   <p class="wa">Questions? <a href="https://api.whatsapp.com/send?phone=639171261456" target="_blank" rel="noopener">WhatsApp Jade</a><br>or call <a href="tel:+639171261456">+63 917 126 1456</a></p>
 </div></div></div></div></main>
+<section id="menu" aria-labelledby="hm"><div class="card"><div>
+  <h2 id="hm">New Year&rsquo;s Eve menu</h2><p class="d">31 December 2026</p>
+  <h3>Starters</h3><ul class="two"><li><h4>Charred Caesar &amp; Tempura Prawn <span>950</span></h4><p>Grilled romaine, lemon and anchovy dressing, shaved Parmesan</p></li><li><h4>Raviolo di Uovo <span>650</span></h4><p>Soft egg yolk, whipped mascarpone, spinach, brown butter, Parmigiano Reggiano</p></li><li><h4>Sweet Corn Agnolotti <span>650</span></h4><p>Sweet corn, ricotta, dashi butter, roasted Japanese corn</p></li><li><h4>Crispy Duck Confit <span>1,200</span></h4><p>Corn pancake, whipped foie gras sauce, dried cherries</p></li><li><h4>Soufflé Corn Blini <span>1,900</span></h4><p>Warm lobster, maple brown butter, whipped crème fraîche, Ossetra caviar</p></li><li><h4>Tuna Tataki <span>1,800</span></h4><p>Bluefin tuna seared rare, edamame and avocado purée, citrus dressing, sesame crema</p></li></ul>
+  <h3>Entrées</h3><ul><li><h4>Filet Mignon au Poivre <span>3,950</span></h4><p>Sichuan peppercorn and Cognac cream, hand-cut Parmesan frites</p></li><li><h4>Black Cod <span>2,100</span></h4><p>Manila clams, fermented black beans, whipped ube, charred baby bok choy</p></li><li><h4>Wagyu Bolognese <span>1,850</span></h4><p>Handmade tagliatelle, slow-cooked Wagyu ragù, aged Parmesan</p></li><li><h4>Bertha-Roasted Local Mushrooms <span>1,450</span></h4><p>Crispy polenta, truffle creamed corn, miso-ginger barbecue glaze</p></li></ul>
+  <h3>Trilogy of desserts</h3><p class="n"><b>1,150</b><br>All three served together on one plate</p><ul class="three"><li><h4>Philippine Mango &amp; Coconut Panna Cotta</h4><p>Ripe mango, toasted coconut</p></li><li><h4>Calamansi Cheesecake</h4><p>Graham crust, whipped coconut cream, seasonal Philippine fruit</p></li><li><h4>Miso Caramel Chocolate Crémeux</h4><p>Dark chocolate, white miso caramel, crisp cocoa wafer, sea salt</p></li></ul>
+  <p class="al">Please tell your server about any food allergies or dietary restrictions.</p>
+</div></div>
+<a class="go" href="https://www.sevenrooms.com/explore/jademanila/reservations/create/search?tracking=website&amp;date=2026-12-31&amp;party_size=4">Book New Year&rsquo;s Eve</a><a class="home" href="/home/">Go to the homepage</a></section>
 <script>
 (function(){
 var e=document.getElementById('env'),A='/assets/intro/jade-intro-',wide=matchMedia('(min-aspect-ratio:1/1)').matches,big=(wide?innerWidth:innerWidth*1.6)*(devicePixelRatio||1)>=1500,done=false,started=false;
@@ -64,7 +90,7 @@ if(matchMedia('(prefers-reduced-motion:reduce)').matches){e.remove();return}
 e.querySelector('img').src=A+f[1];document.body.style.overflow='hidden';
 var v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=A+f[0];e.insertBefore(v,e.firstChild);
 /* the greeting always appears, even if the film stalls or never plays */
-function end(){if(done)return;done=true;e.classList.add('off');document.body.style.overflow='';setTimeout(function(){e.remove()},950)}
+function end(){if(done)return;done=true;try{sessionStorage.setItem('jadeIntroSeen','1')}catch(x){}e.classList.add('off');document.body.style.overflow='';setTimeout(function(){e.remove()},950)}
 function go(){if(started)return;started=true;setTimeout(function(){if(v.currentTime<.2)end()},4000);setTimeout(end,9000);var p=v.play();if(p&&p.catch)p.catch(end)}
 v.addEventListener('playing',function(){v.playbackRate=1.25;e.classList.add('play')});
 v.addEventListener('timeupdate',function(){if(v.duration&&v.currentTime>6.5)end()});v.addEventListener('ended',end);
