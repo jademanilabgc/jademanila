@@ -19,9 +19,9 @@
 body{background:var(--noir);color:var(--ivory);font:500 15px/1.6 Jost,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 /* NYE27 artwork: whole on wide screens; on phones the arch and lettering, with the details as real text */
-main{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;background:#03130b radial-gradient(ellipse 90% 60% at 50% 32%,#05301d,transparent)}
-.art{display:block;width:100%;max-width:520px}.art img{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(#000 94%,transparent);mask:linear-gradient(#000 94%,transparent)}
-@media(min-width:521px){.art{-webkit-mask:linear-gradient(90deg,transparent,#000 2.3%,#000 97.7%,transparent);mask:linear-gradient(90deg,transparent,#000 2.3%,#000 97.7%,transparent)}}
+main{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;background:#03150c}
+.art{display:flex;justify-content:center;width:100%;overflow:hidden}
+.art img{display:block;flex:none;width:calc(min(100vw,520px)*1.7857);height:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(#000 93.5%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(#000 93.5%,transparent);mask-composite:intersect}
 .bar .first{display:none}.info .first{margin-top:18px}
 .info{width:100%;max-width:400px;padding:0 20px;text-align:center}
 .when{margin:0;font-weight:600;font-size:20px;line-height:1.4}.sub{margin:26px 0 14px;color:var(--gold);font-weight:600;font-size:15px}
@@ -33,8 +33,8 @@ main{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align
 .home{margin:8px 0 0;color:var(--gold);font-weight:600}.wa{margin:4px 0 0;color:var(--bone);text-align:center;line-height:1.7}.wa a{color:var(--gold)}
 @media(min-width:900px) and (min-aspect-ratio:11/10){
 main{justify-content:center;background:#04160d;position:relative;isolation:isolate}
-.info .first{display:none}.bar .first{display:block}.art{-webkit-mask:none;mask:none;max-width:none;width:min(100vw,calc((100svh - 92px)*1.8));aspect-ratio:1.8;overflow:hidden}
-.art img{height:100%;object-fit:cover;object-position:50% 0;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.info .first{display:none}.bar .first{display:block}.art{display:block;width:min(100vw,calc((100svh - 92px)*1.8));aspect-ratio:1.8;overflow:hidden}
+.art img{width:100%;height:100%;object-fit:cover;object-position:50% 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(#000 93%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(#000 93%,transparent);mask-composite:intersect}
 .info{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
 .bar{flex-direction:row;justify-content:center;max-width:none;min-height:92px;padding:14px 24px;gap:14px 24px}
 .go{width:auto;padding:15px 26px}.home,.wa{margin:0;white-space:nowrap}.wa br{display:none}}
@@ -57,7 +57,7 @@ main{justify-content:center;background:#04160d;position:relative;isolation:isola
 <main>
   <picture class="art">
     <source media="(min-width:900px) and (min-aspect-ratio:11/10)" srcset="/assets/img/nye/nye27-wide-1600.webp 1600w, /assets/img/nye/nye27-wide-2560.webp 2560w" sizes="100vw">
-    <img src="/assets/img/nye/nye27-tall.webp" width="1210" height="1560" alt="Jade, Todd English, Manila. NYE27">
+    <img src="/assets/img/nye/nye27-arch.webp" width="2160" height="1560" alt="Jade, Todd English, Manila. NYE27">
   </picture>
   <div class="info">
     <h1 class="sr">New Year&rsquo;s Eve at Jade Manila</h1>
