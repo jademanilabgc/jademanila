@@ -54,7 +54,7 @@ h1{margin:14px 0 0;font:400 clamp(38px,9.4vw,56px)/1.08 Marcellus,Georgia,serif;
   <p class="hi">Happy New Year from all of us at&nbsp;Jade.</p>
   <div class="act"><b>Sofstas, from New York</b><p>Thursday, 31 December<br>6pm till late, BGC. 21+</p></div>
   <a class="go" href="https://www.sevenrooms.com/explore/jademanila/reservations/create/search?tracking=website&amp;date=2026-12-31&amp;party_size=4">Book New Year&rsquo;s Eve</a>
-  <p class="wa">Questions? <a href="https://wa.me/639171261456" target="_blank" rel="noopener">WhatsApp Jade</a></p>
+  <p class="wa">Questions? <a href="https://api.whatsapp.com/send?phone=639171261456" target="_blank" rel="noopener">WhatsApp Jade</a><br>or call <a href="tel:+639171261456">+63 917 126 1456</a></p>
 </div></div></div></div></main>
 <script>
 (function(){
@@ -65,9 +65,9 @@ e.querySelector('img').src=A+f[1];document.body.style.overflow='hidden';
 var v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=A+f[0];e.insertBefore(v,e.firstChild);
 /* the greeting always appears, even if the film stalls or never plays */
 function end(){if(done)return;done=true;e.classList.add('off');document.body.style.overflow='';setTimeout(function(){e.remove()},950)}
-function go(){if(started)return;started=true;setTimeout(function(){if(v.currentTime<.2)end()},4000);setTimeout(end,14000);var p=v.play();if(p&&p.catch)p.catch(end)}
-v.addEventListener('playing',function(){e.classList.add('play')});
-v.addEventListener('timeupdate',function(){if(v.duration&&v.currentTime>v.duration-1.2)end()});v.addEventListener('ended',end);
+function go(){if(started)return;started=true;setTimeout(function(){if(v.currentTime<.2)end()},4000);setTimeout(end,9000);var p=v.play();if(p&&p.catch)p.catch(end)}
+v.addEventListener('playing',function(){v.playbackRate=1.25;e.classList.add('play')});
+v.addEventListener('timeupdate',function(){if(v.duration&&v.currentTime>6.5)end()});v.addEventListener('ended',end);
 document.getElementById('open').onclick=go;document.getElementById('skip').onclick=end;
 document.addEventListener('keydown',function(k){if(k.key==='Escape')end()});
 })()
